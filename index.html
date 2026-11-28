@@ -137,6 +137,12 @@ img{max-width:100%}
 .feedback.ok{background:var(--green-bg);color:var(--green)}
 .feedback.ng{background:var(--red-bg);color:var(--red)}
 
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;background:#e4ecf8;color:var(--river-2);font-size:14px;font-weight:500;text-align:left;line-height:1.4;border:1px solid #c5d5ee}
+.chip:hover{background:#d3e0f3}
+.chip:active{transform:scale(.97)}
+.example-box{background:var(--gold-bg);border:1px solid #efd9a2;border-radius:12px;padding:14px 16px}
+
 /* ---------- Video ---------- */
 .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -343,7 +349,26 @@ img{max-width:100%}
               <button class="btn btn-ghost btn-sm" onclick="copyText('geminiPrompt')">📋 複製提示詞</button>
               <a class="btn btn-dark btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">🚀 開啟 Gemini</a>
             </div>
-            <div class="small muted">💡 用學校帳號登入 Gemini，貼上提示詞後送出。可以繼續追問：「第 2 個策略如果孔明發現了怎麼辦？」</div>
+            <div class="small muted">💡 用學校帳號登入 Gemini，貼上提示詞後送出。</div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary>💬 追問建議詞：點一下就複製，貼給 Gemini 繼續問</summary>
+          <div class="acc-body"><div class="chips" id="chips2"></div></div>
+        </details>
+
+        <details class="acc">
+          <summary>📖 看範例：別的軍師是怎麼寫的？</summary>
+          <div class="acc-body stack">
+            <div class="example-box">
+              <div class="small muted">範例策略名稱</div>
+              <div style="font-weight:700">鼓聲不射・火箭破草船</div>
+              <div class="small muted mt-2">範例策略說明</div>
+              <div>聽到鼓聲先不要放箭，只叫士兵也一起擂鼓，讓對方以為我們準備好了。等霧變薄看得到草船，再派弓箭手射幾支火箭，把船上的稻草點燃。這樣孔明的船會著火逃走，一支箭都借不到，我們也不用派船出去冒險。</div>
+            </div>
+            <div class="small muted">⚠️ 這只是範例，請寫「你自己」和 Gemini 討論出來的策略，不要照抄喔！</div>
+            <a class="btn btn-ghost btn-sm exampleLink" href="example.html" target="_blank" rel="noopener" style="align-self:flex-start">🎬 看這個策略做成的範例網站 ↗</a>
           </div>
         </details>
 
@@ -389,20 +414,16 @@ img{max-width:100%}
               <button class="btn btn-ghost btn-sm" onclick="copyText('canvasPrompt')">📋 複製提示詞</button>
               <a class="btn btn-dark btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">🚀 開啟 Gemini</a>
               <button class="btn btn-ghost btn-sm" onclick="goStage(2)">✏️ 回第二關改策略</button>
+              <a class="btn btn-gold btn-sm exampleLink" href="example.html" target="_blank" rel="noopener">🎬 先看範例網站 ↗</a>
             </div>
           </div>
         </details>
         <details class="acc">
           <summary>步驟 3：預覽動畫，請 Gemini 幫你修改</summary>
           <div class="acc-body stack small">
-            <div>點 Canvas 右上角「<b>預覽</b>」看動畫。不滿意？直接在對話框告訴 Gemini，例如：</div>
-            <div class="scene">
-              「請把霧做得更濃，而且慢慢散開」<br>
-              「請讓箭飛的速度慢一點，讓大家看得清楚」<br>
-              「第二幕請加上曹操說話的對話框」<br>
-              「按鈕請做大一點，手機也好按」
-            </div>
-            <div>⚠️ 如果畫面出錯，可以說：「網頁出現錯誤，請幫我檢查並修正」。</div>
+            <div>點 Canvas 右上角「<b>預覽</b>」看動畫。不滿意？點下面的建議詞複製，貼到 Gemini 對話框：</div>
+            <div class="chips" id="chips3"></div>
+            <div>⚠️ 一次只改一件事，比較容易成功！</div>
           </div>
         </details>
         <div class="section-title mt-2">✅ 導演驗收清單（全部打勾才能過關）</div>
@@ -435,6 +456,7 @@ img{max-width:100%}
             2. 選「<b>建立公開連結</b>」（或「分享」）<br>
             3. 按「<b>複製連結</b>」<br>
             4. 回到這裡貼上，按「🔍 測試開啟」確認同學也打得開
+            <div class="feedback ng">❌ 瀏覽器網址列的 <b>https://gemini.google.com/app/…</b> 是你自己的對話，同學打不開，不能用！<br>✅ 要用「分享」產生的 <b>https://g.co/gemini/share/…</b> 或 <b>https://gemini.google.com/share/…</b></div>
           </div>
         </details>
         <div>
@@ -560,9 +582,12 @@ img{max-width:100%}
 
 <script>
 /* ===================== 設定 ===================== */
-const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/請貼上您的部署網址/exec';
-const APP_VERSION = 'v1.0';
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzKsaZN7F2aKXBCcb1MRDDL4vKRW6y0PQn6w0fa-LFpVvfUcC1pab_mVpqTKAKc0H-W/exec';
+// 範例網站：預設為同資料夾的 example.html；若老師在 Canvas 做好示範並「建立公開連結」，可改貼 https://g.co/gemini/share/… 網址
+const EXAMPLE_SITE_URL = 'example.html';
+const APP_VERSION = 'v1.1';
 const CHANGELOG = [
+  { version: 'v1.1', date: '2026-11-28', desc: '填入正式 GAS 網址；新增範例網站（example.html）與第二關範例策略；第二、三關加入可點擊複製的提示詞建議；第四關擋下 gemini.google.com/app/ 私人對話網址，提醒改用公開分享連結。' },
   { version: 'v1.0', date: '2026-11-28', desc: '初版：五關闖關（影片測驗 → Gemini 曹操退敵策 → Canvas 動畫網站 → 分享連結 → 操作心得），PTC 帳號登入、班級作品牆、教師主控台表格／清單／圖卡三檢視與重設進度。' }
 ];
 const TOTAL_STEPS = 5;
@@ -579,6 +604,25 @@ const REFLECT_QS = [
   { key: 'reflect2', q: '用 Canvas 做動畫網站時，我遇到最難的地方是什麼？我怎麼解決？', ph: '最難的是……，後來我跟 Gemini 說……' },
   { key: 'reflect3', q: '如果再做一次，我會怎麼修改提示詞，讓作品更好？', ph: '我會在提示詞加上……' }
 ];
+const PROMPT_CHIPS_2 = [
+  '請把這 3 個策略做成表格，比較「怎麼做、優點、風險」',
+  '如果我用第 1 個策略，孔明可能會怎麼反擊？',
+  '哪一個策略最不需要冒險？為什麼？',
+  '大霧天看不清楚，曹操有什麼方法可以知道敵船在哪裡？',
+  '請用曹操的口氣，把我選的策略說成一道軍令',
+  '我的策略是：（寫上你的想法），請幫我找出漏洞'
+];
+const PROMPT_CHIPS_3 = [
+  '請把霧做得更濃，而且慢慢飄動、散開',
+  '請讓箭飛的速度慢一點，讓大家看得清楚',
+  '第二幕請加上曹操說話的對話框',
+  '請加上「借到的箭」計數器，第一幕一直增加，第二幕停在 0',
+  '請用 Web Audio 加上擂鼓的聲音，並做一個靜音按鈕',
+  '按鈕請做大一點，手機也好按',
+  '請把旁白文字放大，一句一句出現',
+  '網頁出現錯誤，請幫我檢查並修正'
+];
+
 const ANSWER_FIELDS = [
   { key: 'strategyName', label: '退敵策略名稱', icon: '🛡️' },
   { key: 'strategy', label: '退敵策略說明', icon: '📜' },
@@ -817,7 +861,7 @@ function collectCurrentFields() {
     const el = $('in_' + r.key);
     f[r.key] = el ? el.value : (currentStudent[r.key] || '');
   });
-  if (f.canvasUrl && !isGeminiUrl(f.canvasUrl)) delete f.canvasUrl; // 格式錯的連結不送，避免整筆存檔失敗
+  if (f.canvasUrl && (!isGeminiUrl(f.canvasUrl) || /gemini\.google\.com\/(u\/\d+\/)?app(\/|\?|$)/i.test(f.canvasUrl))) delete f.canvasUrl; // 格式錯的連結不送，避免整筆存檔失敗
   return f;
 }
 
@@ -928,6 +972,18 @@ function fallbackCopy(text, ok) {
   document.body.appendChild(ta); ta.select();
   try { document.execCommand('copy'); ok(); } catch (e) { showToast('請手動選取文字複製', 'error'); }
   ta.remove();
+}
+
+function renderChips(boxId, list) {
+  $(boxId).innerHTML = list.map((t, i) =>
+    '<button class="chip" onclick="copyChip(\'' + boxId + '\',' + i + ')">📋 ' + escapeHtml(t) + '</button>'
+  ).join('');
+}
+function copyChip(boxId, i) {
+  const text = (boxId === 'chips2' ? PROMPT_CHIPS_2 : PROMPT_CHIPS_3)[i];
+  const ok = () => showToast('📋 已複製建議詞，貼到 Gemini 吧！', 'success');
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
+  else fallbackCopy(text, ok);
 }
 
 /* ===================== 第一關 ===================== */
@@ -1063,6 +1119,12 @@ function finishStage3() {
 function validateUrl() {
   const u = $('canvasUrl').value.trim();
   const e = $('urlErr');
+  if (/^https:\/\/gemini\.google\.com\/(app|u\/\d+\/app)(\/|\?|$)/i.test(u)) {
+    e.textContent = '這是你自己的 Gemini 對話網址（/app/），同學打不開。請在 Canvas 右上角按「分享」→「建立公開連結」再複製。';
+    e.classList.remove('hidden');
+    $('canvasUrl').classList.add('bad');
+    return '';
+  }
   if (!isGeminiUrl(u)) {
     e.textContent = '連結格式不對：要是 https://g.co/gemini/share/… 或 https://gemini.google.com/… 開頭';
     e.classList.remove('hidden');
@@ -1339,6 +1401,9 @@ async function doReset(account) {
 /* ===================== 初始化 ===================== */
 (function init() {
   renderVersion();
+  renderChips('chips2', PROMPT_CHIPS_2);
+  renderChips('chips3', PROMPT_CHIPS_3);
+  document.querySelectorAll('.exampleLink').forEach(a => a.href = EXAMPLE_SITE_URL);
   applyConfig();
   loadConfig();
   const last = lsGet('cc_last_account');
