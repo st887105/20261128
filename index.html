@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>車城國小｜曹操退敵大作戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   自建輕量 CSS（不使用 Tailwind CDN）
+   ⚠️ 維護提醒：本檔所有 class 都定義在這裡。
+      日後新增 class 必須回到此區塊補規則，否則樣式會「靜默失效」。
+   ============================================================ */
+:root{
+  --ink:#1c2340; --ink-2:#47506e; --ink-3:#7a829c;
+  --river:#16325c; --river-2:#234b84; --fog:#eef2f7; --fog-2:#dfe6f0;
+  --red:#b8322a; --red-2:#d9473c; --red-bg:#fbe9e7;
+  --gold:#c9962b; --gold-bg:#fbf3df;
+  --green:#2f7d4f; --green-bg:#e3f4ea;
+  --line:#d8deea; --card:#ffffff; --r:14px;
+  --shadow:0 4px 18px rgba(22,50,92,.08);
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Noto Sans TC',system-ui,sans-serif;color:var(--ink);background:var(--fog);line-height:1.7;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--river-2)}
+img{max-width:100%}
+
+/* ---------- 版面 ---------- */
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
+.main{flex:1;padding:20px 0 40px}
+.row{display:flex;align-items:center;gap:10px}
+.row-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:14px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.mt-1{margin-top:6px}.mt-2{margin-top:12px}.mt-3{margin-top:20px}
+.center{text-align:center}
+.muted{color:var(--ink-3)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.pre{white-space:pre-wrap;word-break:break-word}
+
+/* ---------- Header ---------- */
+.header{background:var(--river);color:#fff;position:sticky;top:0;z-index:30;overflow:hidden}
+.header-in{display:flex;align-items:center;gap:12px;min-height:62px}
+.brand{flex:1;min-width:0}
+.brand-sub{font-size:12px;opacity:.75;letter-spacing:.08em}
+.brand-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:20px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.version-badge{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.version-badge:hover{background:rgba(255,255,255,.3)}
+.user-chip{background:rgba(255,255,255,.12);border-radius:999px;padding:4px 12px;font-size:13px;white-space:nowrap}
+.icon-btn{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;color:inherit}
+.icon-btn:hover{background:rgba(255,255,255,.12)}
+.fog-layer{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 20% 120%,rgba(255,255,255,.18),transparent 60%),radial-gradient(ellipse at 80% -20%,rgba(255,255,255,.12),transparent 55%);animation:fogmove 14s ease-in-out infinite alternate}
+@keyframes fogmove{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+.boat{position:absolute;bottom:2px;font-size:16px;animation:sail 26s linear infinite;opacity:.55;pointer-events:none}
+@keyframes sail{from{left:-40px}to{left:100%}}
+
+/* ---------- 橫幅 ---------- */
+.env-banner{font-size:13px;padding:6px 0;text-align:center;background:var(--green-bg);color:var(--green)}
+.env-banner.dev{background:var(--gold-bg);color:#7a5a12}
+.err-banner{position:sticky;top:62px;z-index:29;background:var(--red);color:#fff;text-align:center;padding:10px 16px;font-size:14px}
+
+/* ---------- 卡片與元件 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card-tight{padding:14px 16px}
+.card-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:22px;line-height:1.35}
+.card-sub{color:var(--ink-2);font-size:15px}
+.section-title{font-weight:700;font-size:17px;display:flex;align-items:center;gap:8px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:var(--fog-2);color:var(--ink-2);white-space:nowrap}
+.tag-red{background:var(--red-bg);color:var(--red)}
+.tag-gold{background:var(--gold-bg);color:#7a5a12}
+.tag-green{background:var(--green-bg);color:var(--green)}
+.tag-blue{background:#e4ecf8;color:var(--river-2)}
+.scene{background:linear-gradient(180deg,#dfe7f2,#f4f7fb);border:1px dashed #b9c6db;border-radius:12px;padding:14px 16px;color:var(--ink-2)}
+.prompt-box{background:#0f1b33;color:#e6ecf7;border-radius:12px;padding:14px 16px;font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;line-height:1.65}
+
+/* ---------- 按鈕 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .08s,background .15s;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-2)}
+.btn-dark{background:var(--river);color:#fff}
+.btn-dark:hover{background:var(--river-2)}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--fog)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* ---------- 表單 ---------- */
+.label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.input,.textarea,.select{width:100%;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;min-height:46px;outline:none;transition:border .15s}
+.textarea{min-height:120px;resize:vertical;line-height:1.7}
+.input:focus,.textarea:focus,.select:focus{border-color:var(--river-2);box-shadow:0 0 0 3px rgba(35,75,132,.15)}
+.input.bad,.textarea.bad{border-color:var(--red)}
+.counter{font-size:12px;color:var(--ink-3);text-align:right;margin-top:4px}
+.counter.ok{color:var(--green)}
+.field-err{font-size:13px;color:var(--red);margin-top:4px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--red);flex-shrink:0}
+
+/* ---------- 關卡導覽（桌機） ---------- */
+.stepper{display:flex;gap:8px;margin-bottom:16px}
+.step-pill{flex:1;min-width:0;border-radius:12px;padding:10px 8px;background:#fff;border:1px solid var(--line);text-align:center;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.step-pill .num{display:block;font-weight:900;font-size:15px;color:var(--ink)}
+.step-pill.done{background:var(--green-bg);border-color:#bfe2cd;color:var(--green)}
+.step-pill.done .num{color:var(--green)}
+.step-pill.active{background:var(--river);border-color:var(--river);color:#fff}
+.step-pill.active .num{color:#fff}
+.step-pill.locked{opacity:.5;cursor:not-allowed}
+.xp-bar{height:10px;background:var(--fog-2);border-radius:999px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:999px;transition:width .5s}
+
+/* ---------- Accordion ---------- */
+.acc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.acc+.acc{margin-top:10px}
+.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::before{content:'▸';color:var(--ink-3);transition:transform .2s;flex-shrink:0}
+.acc[open]>summary::before{transform:rotate(90deg)}
+.acc-body{padding:0 16px 16px}
+.acc.ok{border-color:#9fd3b3;background:#f6fcf8}
+.acc.ng{border-color:#f0b6b0;background:#fff8f7}
+.opt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--river-2);flex-shrink:0}
+.opt:hover{background:var(--fog)}
+.feedback{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px}
+.feedback.ok{background:var(--green-bg);color:var(--green)}
+.feedback.ng{background:var(--red-bg);color:var(--red)}
+
+/* ---------- Video ---------- */
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ---------- Skeleton ---------- */
+.skel{background:linear-gradient(90deg,#e6ebf3 25%,#f3f6fa 50%,#e6ebf3 75%);background-size:200% 100%;animation:shimmer 1.2s infinite;border-radius:8px;height:14px}
+.skel+.skel{margin-top:10px}
+.skel-lg{height:40px}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* ---------- Toast ---------- */
+.toast-box{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 32px)}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:14px;animation:toastin .25s ease-out}
+.toast.success{background:var(--green)}
+.toast.error{background:var(--red)}
+.toast.xp{background:var(--gold)}
+@keyframes toastin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- Modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(15,27,51,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:88vh;overflow:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal-wide{max-width:760px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.modal-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:20px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.close-x{width:40px;height:40px;border-radius:10px;font-size:20px;color:var(--ink-3)}
+.close-x:hover{background:var(--fog)}
+.badge-big{font-size:72px;line-height:1;animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+/* ---------- Bottom Sheet ---------- */
+.sheet-overlay{position:fixed;inset:0;background:rgba(15,27,51,.45);z-index:55}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:56;background:#fff;border-radius:20px 20px 0 0;max-height:90vh;overflow:auto;padding:10px 18px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.2);transform:translateY(100%);transition:transform .3s ease,visibility .3s;max-width:760px;margin:0 auto;visibility:hidden}
+.sheet.open{transform:translateY(0);visibility:visible}
+.sheet-grip{width:44px;height:5px;border-radius:5px;background:var(--line);margin:4px auto 12px}
+
+/* ---------- Drawer（Hamburger） ---------- */
+.drawer-overlay{position:fixed;inset:0;background:rgba(15,27,51,.45);z-index:50}
+.drawer{position:fixed;top:0;left:0;bottom:0;width:290px;max-width:86vw;background:#fff;z-index:51;padding:18px;transform:translateX(-100%);transition:transform .25s ease;overflow:auto}
+.drawer.open{transform:none}
+.drawer-item{display:flex;width:100%;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:12px;min-height:48px}
+.drawer-item:hover{background:var(--fog)}
+.drawer-item.active{background:var(--river);color:#fff}
+.drawer-item.locked{opacity:.45}
+
+/* ---------- 作品牆 ---------- */
+.work{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.work-title{font-weight:700;line-height:1.4}
+
+/* ---------- 教師主控台 ---------- */
+.stat{border-radius:12px;padding:12px 14px;border:1px solid}
+.stat-n{font-size:26px;font-weight:900;line-height:1.2}
+.stat-blue{background:#e4ecf8;border-color:#c5d5ee;color:var(--river-2)}
+.stat-green{background:var(--green-bg);border-color:#bfe2cd;color:var(--green)}
+.stat-gold{background:var(--gold-bg);border-color:#efd9a2;color:#7a5a12}
+.stat-red{background:var(--red-bg);border-color:#f1c3bd;color:var(--red)}
+.seg{display:inline-flex;background:var(--fog-2);border-radius:12px;padding:3px}
+.seg button{min-height:38px;padding:0 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.table th{background:var(--fog);text-align:left;padding:10px 12px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.table td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.table tr:hover td{background:#fafbfd}
+.clamp-2,.clamp-4{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.clamp-2{-webkit-line-clamp:2}
+.clamp-4{-webkit-line-clamp:4}
+.mini-bar{height:8px;background:var(--fog-2);border-radius:999px;overflow:hidden;min-width:80px}
+.mini-fill{height:100%;background:var(--river-2)}
+.mini-fill.full{background:var(--green)}
+.field-block{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.field-label{font-size:12px;font-weight:700;color:var(--ink-3)}
+.kebab-menu{position:fixed;z-index:70;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);padding:6px;min-width:170px}
+.kebab-item{display:flex;width:100%;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;font-size:14px;text-align:left}
+.kebab-item:hover{background:var(--fog)}
+.kebab-item.danger{color:var(--red)}
+.kebab-btn{width:36px;height:36px;border-radius:8px;font-size:20px;line-height:1;color:var(--ink-2)}
+.kebab-btn:hover{background:var(--fog)}
+
+/* ---------- Footer ---------- */
+.footer{background:#fff;border-top:1px solid var(--line);padding:16px 0;font-size:13px;color:var(--ink-3)}
+.link-btn{color:var(--river-2);text-decoration:underline;font-size:13px}
+
+/* ---------- 響應式 ---------- */
+.only-mobile{display:none}
+@media (max-width:760px){
+  .only-mobile{display:inline-flex}
+  .only-desktop{display:none}
+  .brand-title{font-size:17px}
+  .card{padding:16px}
+  .card-title{font-size:19px}
+  .main{padding-top:14px}
+  .toast-box{left:16px;right:16px;top:74px;bottom:auto}
+  .modal{padding:18px}
+}
+
+/* ⚠️ .hidden 必須放在所有 display 規則之後 */
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<!-- ============ Header ============ -->
+<header class="header">
+  <div class="fog-layer"></div>
+  <span class="boat">⛵</span>
+  <div class="wrap header-in">
+    <button class="icon-btn only-mobile hidden" id="hamburgerBtn" aria-label="開啟關卡選單" onclick="openDrawer()">☰</button>
+    <div class="brand">
+      <div class="brand-sub">車城國小｜資訊課 × 三國演義</div>
+      <div class="brand-title">曹操退敵大作戰：草船借箭 × Gemini Canvas</div>
+    </div>
+    <span class="user-chip only-desktop hidden" id="userChip"></span>
+    <button class="version-badge" id="versionBadge" onclick="openChangelog()">v1.0</button>
+  </div>
+</header>
+<div class="env-banner" id="envBanner"></div>
+<div class="err-banner hidden" id="errBanner">⚠️ 系統暫時無法連線，請確認網路後重新整理頁面。</div>
+
+<main class="main">
+<div class="wrap">
+
+  <!-- ============ 登入 ============ -->
+  <section id="viewLogin">
+    <div class="grid-2">
+      <div class="card stack">
+        <div class="tag tag-red">🎯 今天的任務</div>
+        <div class="card-title">大霧江面，曹營告急！</div>
+        <p class="card-sub">孔明趁著大霧，把綁滿稻草人的船開到曹營前擂鼓吶喊……這次，換你當曹操的軍師！用 Gemini 想出退敵妙計，再用 Canvas 做成動畫網站，讓孔明一支箭都借不到！</p>
+        <div class="scene small">
+          📺 第一關　看影片答題<br>
+          🧠 第二關　用 Gemini 想出曹操退敵策<br>
+          🎬 第三關　用 Canvas 做退敵動畫網站<br>
+          🔗 第四關　把作品連結分享到作品牆<br>
+          ✍️ 第五關　發表操作心得，完成闖關
+        </div>
+      </div>
+      <div class="card stack">
+        <div class="section-title">🪪 學習護照登入</div>
+        <div>
+          <label class="label" for="loginAccount">PTC 學校帳號</label>
+          <input class="input" id="loginAccount" placeholder="ptc12345" autocomplete="username" autocapitalize="off">
+          <div class="small muted mt-1">請輸入 ptc 開頭的學校帳號（不用打 @ 後面）</div>
+        </div>
+        <div>
+          <label class="label" for="loginName">姓名</label>
+          <input class="input" id="loginName" placeholder="王小明" maxlength="20" autocomplete="name">
+        </div>
+        <div class="field-err hidden" id="loginErr"></div>
+        <button class="btn btn-primary btn-block" id="loginBtn" onclick="doLogin()">⚔️ 開始闖關</button>
+        <div id="loginSkel" class="hidden"><div class="skel skel-lg"></div><div class="skel"></div><div class="skel" style="width:60%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 闖關 ============ -->
+  <section id="viewQuest" class="hidden">
+    <div class="card card-tight" style="margin-bottom:14px">
+      <div class="row between">
+        <div class="row" style="min-width:0">
+          <span style="font-size:26px">🧅</span>
+          <div style="min-width:0">
+            <div style="font-weight:700" id="passportName"></div>
+            <div class="small muted" id="passportInfo"></div>
+          </div>
+        </div>
+        <span class="tag tag-gold" id="xpTag">0 XP</span>
+      </div>
+      <div class="xp-bar mt-2"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+    </div>
+
+    <nav class="stepper only-desktop" id="stepper"></nav>
+
+    <!-- 第一關 -->
+    <div class="stage hidden" id="stage-1">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第一關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">📺 草船借箭偵查兵</div>
+        <p class="card-sub">先看影片 <b id="videoRange">10:40 – 13:20</b> 的「草船借箭」片段，再回答下面的問題。全部答對才能前往下一關，答錯可以再試！</p>
+        <div class="video"><iframe id="videoFrame" title="草船借箭影片" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="small muted">影片播不出來？<a id="videoLink" href="#" target="_blank" rel="noopener">點這裡到 YouTube 觀看</a>（從 10:40 看到 13:20）</div>
+        <div class="section-title mt-2">📝 隨堂偵查題</div>
+        <div id="quizBox"><div class="skel skel-lg"></div><div class="skel skel-lg"></div><div class="skel skel-lg"></div></div>
+        <div id="quizResult" class="hidden"></div>
+        <div class="row-wrap">
+          <button class="btn btn-dark" id="quizSubmitBtn" onclick="submitQuiz()">✅ 送出答案</button>
+          <button class="btn btn-primary hidden" id="toStage2Btn" onclick="saveStepAndGo(2)">前往第二關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第二關 -->
+    <div class="stage hidden" id="stage-2">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第二關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🧠 如果我是曹操</div>
+        <div class="scene">🌫️ 天還沒亮，江面上起了大霧，什麼都看不清楚。突然，霧裡傳來「咚咚咚」的擂鼓聲和吶喊聲——有敵船來偷襲了！<br><b>你是曹操，要怎麼做才能「成功退敵」，又「不讓孔明借到箭」？</b></div>
+
+        <details class="acc" open>
+          <summary>步驟 1：複製提示詞，請 Gemini 當你的軍師</summary>
+          <div class="acc-body stack">
+            <div class="prompt-box" id="geminiPrompt"></div>
+            <div class="row-wrap">
+              <button class="btn btn-ghost btn-sm" onclick="copyText('geminiPrompt')">📋 複製提示詞</button>
+              <a class="btn btn-dark btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">🚀 開啟 Gemini</a>
+            </div>
+            <div class="small muted">💡 用學校帳號登入 Gemini，貼上提示詞後送出。可以繼續追問：「第 2 個策略如果孔明發現了怎麼辦？」</div>
+          </div>
+        </details>
+
+        <details class="acc" open>
+          <summary>步驟 2：選一個你最喜歡的策略，用自己的話寫下來</summary>
+          <div class="acc-body stack">
+            <div>
+              <label class="label" for="strategyName">策略名稱（幫你的妙計取個名字）</label>
+              <input class="input" id="strategyName" maxlength="20" placeholder="火燒草船計">
+            </div>
+            <div>
+              <label class="label" for="strategy">策略說明：曹操要怎麼做？為什麼能退敵又不讓孔明借到箭？</label>
+              <textarea class="textarea" id="strategy" placeholder="我會先……，因為……，這樣孔明就……" oninput="updateCounter('strategy','strategyCounter',config.minStrategyChars)"></textarea>
+              <div class="counter" id="strategyCounter"></div>
+            </div>
+          </div>
+        </details>
+        <div class="row-wrap">
+          <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
+          <button class="btn btn-primary" onclick="finishStage2()">完成，前往第三關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第三關 -->
+    <div class="stage hidden" id="stage-3">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第三關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🎬 Canvas 動畫導演</div>
+        <p class="card-sub">把你的退敵策略變成一個「會動的網站」！系統已經幫你把策略放進提示詞裡了。</p>
+
+        <details class="acc" open>
+          <summary>步驟 1：在 Gemini 開啟 Canvas 工具</summary>
+          <div class="acc-body small">
+            在 Gemini 輸入框下方點「<b>工具</b>」（或「⚙️」）→ 選擇「<b>Canvas</b>」。看到輸入框出現 Canvas 標籤，就代表開啟成功了。
+          </div>
+        </details>
+        <details class="acc" open>
+          <summary>步驟 2：貼上你的專屬動畫提示詞</summary>
+          <div class="acc-body stack">
+            <div class="prompt-box" id="canvasPrompt"></div>
+            <div class="row-wrap">
+              <button class="btn btn-ghost btn-sm" onclick="copyText('canvasPrompt')">📋 複製提示詞</button>
+              <a class="btn btn-dark btn-sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">🚀 開啟 Gemini</a>
+              <button class="btn btn-ghost btn-sm" onclick="goStage(2)">✏️ 回第二關改策略</button>
+            </div>
+          </div>
+        </details>
+        <details class="acc">
+          <summary>步驟 3：預覽動畫，請 Gemini 幫你修改</summary>
+          <div class="acc-body stack small">
+            <div>點 Canvas 右上角「<b>預覽</b>」看動畫。不滿意？直接在對話框告訴 Gemini，例如：</div>
+            <div class="scene">
+              「請把霧做得更濃，而且慢慢散開」<br>
+              「請讓箭飛的速度慢一點，讓大家看得清楚」<br>
+              「第二幕請加上曹操說話的對話框」<br>
+              「按鈕請做大一點，手機也好按」
+            </div>
+            <div>⚠️ 如果畫面出錯，可以說：「網頁出現錯誤，請幫我檢查並修正」。</div>
+          </div>
+        </details>
+        <div class="section-title mt-2">✅ 導演驗收清單（全部打勾才能過關）</div>
+        <div class="stack" id="checklist">
+          <label class="check"><input type="checkbox" class="chk"> <span>我的網站有「大霧」的效果</span></label>
+          <label class="check"><input type="checkbox" class="chk"> <span>看得到「草船（稻草人）」和「箭」</span></label>
+          <label class="check"><input type="checkbox" class="chk"> <span>有一幕在演「我的曹操退敵策略」</span></label>
+          <label class="check"><input type="checkbox" class="chk"> <span>有文字說明，同學看得懂發生什麼事</span></label>
+        </div>
+        <div>
+          <label class="label" for="canvasTitle">我的動畫網站標題</label>
+          <input class="input" id="canvasTitle" maxlength="40" placeholder="如果我是曹操：大霧江面退敵記">
+        </div>
+        <div class="row-wrap">
+          <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
+          <button class="btn btn-primary" onclick="finishStage3()">完成，前往第四關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第四關 -->
+    <div class="stage hidden" id="stage-4">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第四關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">🔗 送出戰報：分享作品連結</div>
+        <details class="acc" open>
+          <summary>怎麼拿到 Canvas 分享連結？</summary>
+          <div class="acc-body small">
+            1. 在 Canvas 右上角按「<b>分享</b>」<br>
+            2. 選「<b>建立公開連結</b>」（或「分享」）<br>
+            3. 按「<b>複製連結</b>」<br>
+            4. 回到這裡貼上，按「🔍 測試開啟」確認同學也打得開
+          </div>
+        </details>
+        <div>
+          <label class="label" for="canvasUrl">Canvas 分享連結</label>
+          <input class="input" id="canvasUrl" placeholder="https://g.co/gemini/share/xxxxxxxx" inputmode="url" autocapitalize="off">
+          <div class="field-err hidden" id="urlErr"></div>
+        </div>
+        <div class="row-wrap">
+          <button class="btn btn-ghost" onclick="testUrl()">🔍 測試開啟</button>
+          <button class="btn btn-primary" onclick="finishStage4()">送出連結，前往第五關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第五關 -->
+    <div class="stage hidden" id="stage-5">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第五關</span><span class="tag">+100 XP</span></div>
+        <div class="card-title">✍️ 軍師心得發表會</div>
+        <p class="card-sub">最後一關！回答三個問題，每題至少 <b class="minReflect">30</b> 字，把你的操作心得分享給大家。</p>
+        <div class="stack" id="reflectPreview"></div>
+        <button class="btn btn-primary btn-block" onclick="openSheet()">✍️ 開始寫心得</button>
+      </div>
+    </div>
+
+    <!-- 完成 -->
+    <div class="stage hidden" id="stage-6">
+      <div class="card stack center">
+        <div class="badge-big">🏹</div>
+        <div class="card-title">闖關完成！你是「草船神算・曹營軍師」</div>
+        <p class="card-sub" id="doneSummary"></p>
+        <div class="row-wrap" style="justify-content:center">
+          <a class="btn btn-dark" id="myWorkLink" href="#" target="_blank" rel="noopener">🎬 看我的動畫網站</a>
+          <button class="btn btn-ghost" onclick="openSheet()">✏️ 修改心得</button>
+        </div>
+      </div>
+      <div class="card stack mt-3">
+        <div class="row between">
+          <div class="section-title">🏯 班級作品牆：看看其他軍師的妙計</div>
+          <button class="btn btn-ghost btn-sm" onclick="loadGallery()">🔄 重新整理</button>
+        </div>
+        <div class="grid-3" id="galleryBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 教師主控台 ============ -->
+  <section id="viewTeacher" class="hidden">
+    <div class="row between" style="margin-bottom:14px">
+      <div class="card-title">👩‍🏫 教師主控台</div>
+      <button class="btn btn-ghost btn-sm" onclick="exitTeacher()">← 返回學生端</button>
+    </div>
+    <div class="grid-4" id="statsBox"></div>
+    <div class="card card-tight mt-2">
+      <div class="row-wrap between">
+        <div class="seg" id="viewSeg">
+          <button data-mode="table" class="on" onclick="setTeacherView('table')">📋 表格</button>
+          <button data-mode="list" onclick="setTeacherView('list')">📝 清單</button>
+          <button data-mode="card" onclick="setTeacherView('card')">🖼️ 圖卡</button>
+        </div>
+        <div class="row-wrap">
+          <select class="select" id="dateFilter" style="width:auto;min-height:40px" onchange="renderStudents()"></select>
+          <select class="select hidden" id="focusField" style="width:auto;min-height:40px" onchange="renderStudents()"></select>
+          <button class="btn btn-ghost btn-sm" onclick="loadStudents()">🔄 重新整理</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-2" id="teacherBox"></div>
+  </section>
+
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap row-wrap between">
+    <span>車城國小資訊老師徐吉德整理製作@2026 ｜ <span id="footerVersion"></span></span>
+    <button class="link-btn" onclick="openTeacherLogin()">教師後台</button>
+  </div>
+</footer>
+
+<!-- Drawer（Hamburger） -->
+<div class="drawer-overlay hidden" id="drawerOverlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-label="關卡選單">
+  <div class="row between" style="margin-bottom:10px">
+    <b>🗺️ 闖關地圖</b>
+    <button class="close-x" onclick="closeDrawer()" aria-label="關閉">✕</button>
+  </div>
+  <div id="drawerList"></div>
+  <div class="field-block">
+    <button class="drawer-item" onclick="closeDrawer();logout()">🚪 登出</button>
+  </div>
+</aside>
+
+<!-- Bottom Sheet（心得） -->
+<div class="sheet-overlay hidden" id="sheetOverlay" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="撰寫操作心得">
+  <div class="sheet-grip"></div>
+  <div class="row between">
+    <div class="section-title">✍️ 我的操作心得</div>
+    <button class="close-x" onclick="closeSheet()" aria-label="關閉">✕</button>
+  </div>
+  <div class="stack mt-2" id="reflectForm"></div>
+  <div class="row-wrap mt-3">
+    <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
+    <button class="btn btn-primary" style="flex:1" id="reflectSubmitBtn" onclick="submitReflections()">🏹 送出心得，完成闖關</button>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay hidden" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="close-x" onclick="closeModal()" aria-label="關閉">✕</button>
+    </div>
+    <div id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="kebab-menu hidden" id="kebabMenu"></div>
+<div class="toast-box" id="toastBox"></div>
+
+<script>
+/* ===================== 設定 ===================== */
+const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/請貼上您的部署網址/exec';
+const APP_VERSION = 'v1.0';
+const CHANGELOG = [
+  { version: 'v1.0', date: '2026-11-28', desc: '初版：五關闖關（影片測驗 → Gemini 曹操退敵策 → Canvas 動畫網站 → 分享連結 → 操作心得），PTC 帳號登入、班級作品牆、教師主控台表格／清單／圖卡三檢視與重設進度。' }
+];
+const TOTAL_STEPS = 5;
+const XP_PER_STEP = 100;
+const STAGES = [
+  { n: 1, icon: '📺', title: '看影片答題' },
+  { n: 2, icon: '🧠', title: 'Gemini 退敵策' },
+  { n: 3, icon: '🎬', title: 'Canvas 動畫' },
+  { n: 4, icon: '🔗', title: '分享連結' },
+  { n: 5, icon: '✍️', title: '操作心得' }
+];
+const REFLECT_QS = [
+  { key: 'reflect1', q: 'Gemini 幫我想到哪些退敵策略？我最後選了哪一個？為什麼？', ph: 'Gemini 給了我……，我選了……，因為……' },
+  { key: 'reflect2', q: '用 Canvas 做動畫網站時，我遇到最難的地方是什麼？我怎麼解決？', ph: '最難的是……，後來我跟 Gemini 說……' },
+  { key: 'reflect3', q: '如果再做一次，我會怎麼修改提示詞，讓作品更好？', ph: '我會在提示詞加上……' }
+];
+const ANSWER_FIELDS = [
+  { key: 'strategyName', label: '退敵策略名稱', icon: '🛡️' },
+  { key: 'strategy', label: '退敵策略說明', icon: '📜' },
+  { key: 'canvasTitle', label: 'Canvas 網站標題', icon: '🎬' },
+  { key: 'canvasUrl', label: 'Canvas 連結', icon: '🔗', url: true },
+  { key: 'reflect1', label: '心得一：策略選擇', icon: '💭' },
+  { key: 'reflect2', label: '心得二：遇到的困難', icon: '🧗' },
+  { key: 'reflect3', label: '心得三：下次怎麼改', icon: '🔧' }
+];
+
+let config = { youtubeId: '4QlIW54dbxg', startSec: 640, endSec: 800, passScore: 0, minStrategyChars: 40, minReflectChars: 30 };
+let currentStudent = null;
+let questions = [];
+let viewStep = 1;
+let quizPassed = false;
+let teacherPwd = '';
+let allStudents = [];
+let teacherViewMode = 'table';
+
+/* ===================== 工具 ===================== */
+const $ = id => document.getElementById(id);
+
+function escapeHtml(v) {
+  return (v === null || v === undefined ? '' : String(v))
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function safeUrl(u) {
+  const s = (u || '').toString().trim();
+  return /^https?:\/\//i.test(s) ? s : '';
+}
+function isGeminiUrl(u) {
+  return /^https:\/\/(g\.co\/gemini\/share\/|gemini\.google\.com\/)[^\s<>"']+$/i.test((u || '').trim());
+}
+function countChars(s) { return (s || '').replace(/\s/g, '').length; }
+function fmtSec(s) { s = Number(s) || 0; return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function xpForStep(step) { return Math.min(step - 1, TOTAL_STEPS) * XP_PER_STEP; }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+function showToast(msg, type) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + (type || '');
+  t.textContent = msg;
+  $('toastBox').appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+function showConnectionError() { $('errBanner').classList.remove('hidden'); }
+function hideConnectionError() { $('errBanner').classList.add('hidden'); }
+
+/* ===================== 智慧路由 ===================== */
+function gasReady() { return /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(DEFAULT_GAS_URL); }
+
+function callGAS_JSONP(params, callback) {
+  if (!gasReady()) { callback(new Error('尚未設定 GAS 網址')); return; }
+  const cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random() * 1e6);
+  const script = document.createElement('script');
+  let done = false;
+  const cleanup = () => { delete window[cbName]; if (script.parentNode) script.parentNode.removeChild(script); };
+  const timer = setTimeout(() => { if (!done) { done = true; cleanup(); callback(new Error('連線逾時')); } }, 20000);
+  window[cbName] = function (data) {
+    if (done) return; done = true; clearTimeout(timer); cleanup(); hideConnectionError(); callback(null, data);
+  };
+  script.onerror = function () {
+    if (done) return; done = true; clearTimeout(timer); cleanup(); callback(new Error('JSONP 連線失敗'));
+  };
+  const qs = Object.entries(Object.assign({}, params, { callback: cbName }))
+    .map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  script.src = DEFAULT_GAS_URL + '?' + qs;
+  document.head.appendChild(script);
+}
+
+async function callGAS_POST(data) {
+  if (!gasReady()) throw new Error('尚未設定 GAS 網址');
+  try {
+    const res = await fetch(DEFAULT_GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(data),
+      redirect: 'follow'
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    hideConnectionError();
+    return json;
+  } catch (err) {
+    showConnectionError();
+    throw new Error('POST 連線失敗，請確認網路或稍後再試');
+  }
+}
+
+/* ===================== Modal / Sheet / Drawer ===================== */
+function openModal(opts) {
+  $('modalTitle').textContent = opts.title || '';
+  $('modalBody').innerHTML = opts.html || '';
+  $('modalBox').classList.toggle('modal-wide', !!opts.wide);
+  const act = $('modalActions');
+  act.innerHTML = '';
+  (opts.actions || [{ label: '關閉', cls: 'btn-ghost' }]).forEach(a => {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (a.cls || 'btn-ghost');
+    b.textContent = a.label;
+    b.onclick = () => { if (a.onClick) a.onClick(); if (!a.keepOpen) closeModal(); };
+    act.appendChild(b);
+  });
+  $('modal').classList.remove('hidden');
+}
+function closeModal() { $('modal').classList.add('hidden'); }
+
+function openSheet() {
+  renderReflectForm();
+  $('sheetOverlay').classList.remove('hidden');
+  requestAnimationFrame(() => $('sheet').classList.add('open'));
+}
+function closeSheet() {
+  $('sheet').classList.remove('open');
+  $('sheetOverlay').classList.add('hidden');
+  renderReflectPreview();
+}
+function openDrawer() { renderDrawer(); $('drawerOverlay').classList.remove('hidden'); $('drawer').classList.add('open'); }
+function closeDrawer() { $('drawer').classList.remove('open'); $('drawerOverlay').classList.add('hidden'); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeSheet(); closeDrawer(); closeKebab(); }
+});
+
+/* ===================== 版本 / 環境 ===================== */
+function renderVersion() {
+  $('versionBadge').textContent = APP_VERSION;
+  $('footerVersion').textContent = APP_VERSION;
+  const onPages = /github\.io$/.test(location.hostname);
+  const b = $('envBanner');
+  if (!gasReady()) {
+    b.className = 'env-banner dev';
+    b.textContent = '🛠️ 尚未設定 GAS 網址：請在 index.html 的 DEFAULT_GAS_URL 貼上 Web App 部署網址（' + APP_VERSION + '）';
+  } else if (onPages) {
+    b.className = 'env-banner';
+    b.textContent = '✅ 目前運行於 GitHub Pages 正式環境（' + APP_VERSION + '）';
+  } else {
+    b.className = 'env-banner dev';
+    b.textContent = '🧪 目前為本機／預覽環境（' + APP_VERSION + '）';
+  }
+}
+function openChangelog() {
+  const html = CHANGELOG.map((c, i) =>
+    '<div class="field-block"><div class="row-wrap"><b>' + escapeHtml(c.version) + '</b><span class="small muted">' + escapeHtml(c.date) + '</span>' +
+    (i === 0 ? '<span class="tag tag-red">最新</span>' : '') + '</div><div class="small mt-1">' + escapeHtml(c.desc) + '</div></div>'
+  ).join('');
+  openModal({ title: '📜 更新紀錄', html: html });
+}
+
+/* ===================== 啟動 ===================== */
+function loadConfig() {
+  callGAS_JSONP({ action: 'getConfig' }, (err, res) => {
+    if (err || !res || !res.ok) { if (gasReady()) showConnectionError(); applyConfig(); return; }
+    Object.assign(config, res.config || {});
+    applyConfig();
+  });
+}
+function applyConfig() {
+  const id = encodeURIComponent(config.youtubeId);
+  let src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
+  if (config.startSec) src += '&start=' + config.startSec;
+  if (config.endSec) src += '&end=' + config.endSec;
+  if ($('videoFrame').getAttribute('src') !== src) $('videoFrame').setAttribute('src', src);
+  $('videoLink').href = 'https://www.youtube.com/watch?v=' + id + (config.startSec ? '&t=' + config.startSec + 's' : '');
+  $('videoRange').textContent = fmtSec(config.startSec) + ' – ' + fmtSec(config.endSec);
+  document.querySelectorAll('.minReflect').forEach(el => el.textContent = config.minReflectChars);
+  updateCounter('strategy', 'strategyCounter', config.minStrategyChars);
+}
+
+/* ===================== 登入 ===================== */
+function doLogin() {
+  const account = $('loginAccount').value.trim().toLowerCase().replace(/@.*$/, '');
+  const name = $('loginName').value.trim();
+  const err = $('loginErr');
+  err.classList.add('hidden');
+  if (!/^ptc[a-z0-9]+$/.test(account)) { err.textContent = '帳號必須是 ptc 開頭的學校帳號，例如 ptc12345'; err.classList.remove('hidden'); return; }
+  if (!name) { err.textContent = '請輸入姓名'; err.classList.remove('hidden'); return; }
+  $('loginBtn').disabled = true;
+  $('loginSkel').classList.remove('hidden');
+  callGAS_JSONP({ action: 'login', account: account, name: name }, (e, res) => {
+    $('loginBtn').disabled = false;
+    $('loginSkel').classList.add('hidden');
+    if (e) { showConnectionError(); err.textContent = '⚠️ 系統暫時無法連線，請確認網路後重新整理頁面。'; err.classList.remove('hidden'); return; }
+    if (!res.ok) { err.textContent = res.error || '登入失敗'; err.classList.remove('hidden'); return; }
+    lsSet('cc_last_account', account);
+    enterQuest(res.student);
+    showToast('歡迎軍師 ' + res.student.name + '！', 'success');
+  });
+}
+
+function logout() {
+  currentStudent = null;
+  quizPassed = false;
+  $('viewQuest').classList.add('hidden');
+  $('viewLogin').classList.remove('hidden');
+  $('hamburgerBtn').classList.add('hidden');
+  $('userChip').classList.add('hidden');
+  ['strategyName', 'strategy', 'canvasTitle', 'canvasUrl'].forEach(k => $(k).value = '');
+  document.querySelectorAll('.chk').forEach(c => c.checked = false);
+  $('reflectForm').innerHTML = '';
+  window.scrollTo(0, 0);
+}
+
+function enterQuest(student) {
+  currentStudent = student;
+  quizPassed = student.step > 1;
+  fillFieldsFromStudent();
+  $('viewLogin').classList.add('hidden');
+  $('viewTeacher').classList.add('hidden');
+  $('viewQuest').classList.remove('hidden');
+  $('hamburgerBtn').classList.remove('hidden');
+  $('userChip').classList.remove('hidden');
+  $('quizResult').classList.add('hidden');
+  $('toStage2Btn').classList.add('hidden');
+  if (!questions.length) loadQuestions(); else renderQuestions();
+  goStage(Math.min(student.step, TOTAL_STEPS + 1));
+}
+
+function fillFieldsFromStudent() {
+  const s = currentStudent;
+  ['strategyName', 'strategy', 'canvasTitle', 'canvasUrl'].forEach(k => $(k).value = s[k] || '');
+  if (s.step > 3) document.querySelectorAll('.chk').forEach(c => c.checked = true);
+  updateCounter('strategy', 'strategyCounter', config.minStrategyChars);
+}
+
+function collectCurrentFields() {
+  const f = {
+    strategyName: $('strategyName').value,
+    strategy: $('strategy').value,
+    canvasTitle: $('canvasTitle').value,
+    canvasUrl: $('canvasUrl').value.trim()
+  };
+  REFLECT_QS.forEach(r => {
+    const el = $('in_' + r.key);
+    f[r.key] = el ? el.value : (currentStudent[r.key] || '');
+  });
+  if (f.canvasUrl && !isGeminiUrl(f.canvasUrl)) delete f.canvasUrl; // 格式錯的連結不送，避免整筆存檔失敗
+  return f;
+}
+
+function renderPassport() {
+  const s = currentStudent;
+  const pct = Math.min(100, Math.round((s.xp || 0) / (TOTAL_STEPS * XP_PER_STEP) * 100));
+  $('passportName').textContent = '🪪 ' + s.name + ' 的學習護照';
+  $('passportInfo').textContent = s.account + '｜' + (s.completed ? '已完成全部關卡 🎉' : '目前在第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關');
+  $('xpTag').textContent = '⭐ ' + (s.xp || 0) + ' XP';
+  $('xpFill').style.width = pct + '%';
+  $('userChip').textContent = '🧅 ' + s.name + '｜' + (s.xp || 0) + ' XP';
+}
+
+function stageState(n) {
+  if (n === viewStep) return 'active';
+  if (n < currentStudent.step) return 'done';
+  if (n === currentStudent.step) return '';
+  return 'locked';
+}
+function renderStepper() {
+  $('stepper').innerHTML = STAGES.map(st => {
+    const state = stageState(st.n);
+    return '<button class="step-pill ' + state + '" onclick="goStage(' + st.n + ')"' + (state === 'locked' ? ' aria-disabled="true"' : '') + '>' +
+      '<span class="num">' + (st.n < currentStudent.step ? '✅' : st.icon) + ' 第' + st.n + '關</span>' + escapeHtml(st.title) + '</button>';
+  }).join('');
+}
+function renderDrawer() {
+  if (!currentStudent) { $('drawerList').innerHTML = ''; return; }
+  let html = STAGES.map(st => {
+    const state = stageState(st.n);
+    return '<button class="drawer-item ' + state + '" onclick="closeDrawer();goStage(' + st.n + ')">' +
+      (st.n < currentStudent.step ? '✅' : (state === 'locked' ? '🔒' : st.icon)) + ' 第' + st.n + '關｜' + escapeHtml(st.title) + '</button>';
+  }).join('');
+  if (currentStudent.completed) html += '<button class="drawer-item ' + (viewStep === 6 ? 'active' : '') + '" onclick="closeDrawer();goStage(6)">🏯 完成畫面與作品牆</button>';
+  $('drawerList').innerHTML = html;
+}
+
+function goStage(n) {
+  if (!currentStudent) return;
+  if (n > currentStudent.step) { showToast('🔒 先完成前面的關卡喔！', 'error'); return; }
+  viewStep = n;
+  document.querySelectorAll('.stage').forEach(el => el.classList.add('hidden'));
+  $('stage-' + n).classList.remove('hidden');
+  if (n === 2) renderGeminiPrompt();
+  if (n === 3) renderCanvasPrompt();
+  if (n === 5) renderReflectPreview();
+  if (n === 6) renderDone();
+  renderPassport();
+  renderStepper();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ===================== 存檔 ===================== */
+async function saveDraft() {
+  if (!currentStudent) return;
+  try {
+    const res = await callGAS_POST({ action: 'saveProgress', account: currentStudent.account, step: currentStudent.step, xp: currentStudent.xp, fields: collectCurrentFields() });
+    if (!res.ok) { showToast(res.error || '暫存失敗', 'error'); return; }
+    currentStudent = res.student;
+    showToast('💾 已暫存', 'success');
+  } catch (e) { showToast('⚠️ 暫存失敗，請稍後再試', 'error'); }
+}
+
+async function saveStepAndGo(nextStep) {
+  const isNew = nextStep > currentStudent.step;
+  const payload = {
+    action: 'saveProgress',
+    account: currentStudent.account,
+    step: Math.max(currentStudent.step, nextStep),
+    xp: Math.max(currentStudent.xp || 0, xpForStep(nextStep)),
+    fields: collectCurrentFields()
+  };
+  const btns = document.querySelectorAll('.stage:not(.hidden) .btn-primary, #reflectSubmitBtn');
+  btns.forEach(b => b.disabled = true);
+  try {
+    const res = await callGAS_POST(payload);
+    if (!res.ok) { showToast(res.error || '存檔失敗', 'error'); return false; }
+    currentStudent = res.student;
+    if (isNew) showToast('🎉 過關！+' + XP_PER_STEP + ' XP', 'xp');
+    goStage(Math.min(nextStep, TOTAL_STEPS + 1));
+    return true;
+  } catch (e) {
+    showToast('⚠️ 存檔失敗，請稍後再試', 'error');
+    return false;
+  } finally {
+    btns.forEach(b => b.disabled = false);
+  }
+}
+
+function updateCounter(inputId, counterId, min) {
+  const n = countChars($(inputId).value);
+  const c = $(counterId);
+  if (!c) return;
+  c.textContent = n + ' / 至少 ' + min + ' 字' + (n >= min ? ' ✅' : '');
+  c.classList.toggle('ok', n >= min);
+}
+
+function copyText(id) {
+  const text = $(id).textContent;
+  const ok = () => showToast('📋 已複製，貼到 Gemini 吧！', 'success');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
+  } else fallbackCopy(text, ok);
+}
+function fallbackCopy(text, ok) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); ok(); } catch (e) { showToast('請手動選取文字複製', 'error'); }
+  ta.remove();
+}
+
+/* ===================== 第一關 ===================== */
+function loadQuestions() {
+  callGAS_JSONP({ action: 'getQuestions' }, (err, res) => {
+    if (err || !res.ok) { $('quizBox').innerHTML = '<div class="feedback ng">⚠️ 題目載入失敗，請重新整理頁面。</div>'; showConnectionError(); return; }
+    questions = res.questions || [];
+    renderQuestions();
+  });
+}
+function renderQuestions() {
+  if (!questions.length) { $('quizBox').innerHTML = '<div class="feedback ng">老師還沒有設定題目喔！</div>'; return; }
+  $('quizBox').innerHTML = questions.map((q, i) =>
+    '<details class="acc" id="acc_' + escapeHtml(q.id) + '"' + (i === 0 ? ' open' : '') + '>' +
+      '<summary>題目 ' + (i + 1) + '：' + escapeHtml(q.question) + '</summary>' +
+      '<div class="acc-body">' +
+        q.options.map(o =>
+          '<label class="opt"><input type="radio" name="q_' + escapeHtml(q.id) + '" value="' + escapeHtml(o.key) + '" onchange="onPick(' + i + ')"> ' +
+          '<b>' + escapeHtml(o.key) + '.</b> ' + escapeHtml(o.text) + '</label>'
+        ).join('') +
+        '<div class="feedback hidden" id="fb_' + escapeHtml(q.id) + '"></div>' +
+      '</div></details>'
+  ).join('');
+  if (quizPassed) {
+    $('quizResult').className = 'feedback ok';
+    $('quizResult').textContent = '✅ 你已經通過第一關測驗了（最高 ' + currentStudent.quizScore + ' 題答對），可以直接前往下一關。';
+    $('toStage2Btn').classList.remove('hidden');
+  }
+}
+function onPick(i) {
+  const next = questions[i + 1];
+  if (next) { const d = $('acc_' + next.id); if (d) d.open = true; }
+}
+async function submitQuiz() {
+  const answers = {};
+  let missing = 0;
+  questions.forEach(q => {
+    const pick = document.querySelector('input[name="q_' + q.id + '"]:checked');
+    if (pick) answers[q.id] = pick.value; else missing++;
+  });
+  if (!questions.length) return;
+  if (missing) { showToast('還有 ' + missing + ' 題沒作答喔！', 'error'); return; }
+  $('quizSubmitBtn').disabled = true;
+  try {
+    const res = await callGAS_POST({ action: 'submitQuiz', account: currentStudent.account, answers: answers });
+    if (!res.ok) { showToast(res.error || '送出失敗', 'error'); return; }
+    currentStudent = res.student;
+    res.results.forEach(r => {
+      const acc = $('acc_' + r.id), fb = $('fb_' + r.id);
+      if (!acc || !fb) return;
+      acc.classList.remove('ok', 'ng');
+      acc.classList.add(r.correct ? 'ok' : 'ng');
+      fb.className = 'feedback ' + (r.correct ? 'ok' : 'ng');
+      fb.textContent = r.correct ? '✅ 答對了！' + (r.explanation ? r.explanation : '') : '❌ 再想想看，可以回去看影片找答案喔！';
+      acc.open = !r.correct;
+    });
+    const box = $('quizResult');
+    box.classList.remove('hidden');
+    if (res.passed) {
+      quizPassed = true;
+      box.className = 'feedback ok';
+      box.textContent = '🎯 太厲害了！答對 ' + res.score + ' / ' + res.total + ' 題，成功通過偵查任務！';
+      $('toStage2Btn').classList.remove('hidden');
+      showToast('偵查成功！', 'success');
+    } else {
+      box.className = 'feedback ng';
+      box.textContent = '答對 ' + res.score + ' / ' + res.total + ' 題，需要答對 ' + res.need + ' 題。修改紅色的題目再送一次吧！（第 ' + currentStudent.quizAttempts + ' 次作答）';
+    }
+    renderPassport();
+  } catch (e) {
+    showToast('⚠️ 送出失敗，請稍後再試', 'error');
+  } finally {
+    $('quizSubmitBtn').disabled = false;
+  }
+}
+
+/* ===================== 第二關 ===================== */
+function renderGeminiPrompt() {
+  $('geminiPrompt').textContent =
+`我是車城國小的學生，正在學三國演義的「草船借箭」。
+故事裡，孔明趁大霧把綁滿稻草人的船開到曹營前面擂鼓吶喊，曹操怕有埋伏，不敢派船出去，只叫弓箭手一直放箭，結果孔明「借」到了十萬多支箭。
+
+請你當我的軍師，陪我想一想：
+如果我是曹操，大霧中聽到江面上有敵船擂鼓偷襲，我要怎麼做，才能「成功退敵」，又「不讓孔明借到箭」？
+
+請你：
+1. 給我 3 個不同的策略，每個策略說明「怎麼做」、「為什麼有用」、「可能的風險」。
+2. 用國小學生看得懂的話，每個策略不超過 80 個字。
+3. 最後問我一個問題，讓我想想哪個策略最好。`;
+}
+function finishStage2() {
+  const name = $('strategyName').value.trim();
+  const n = countChars($('strategy').value);
+  if (!name) { showToast('請幫你的策略取個名字！', 'error'); $('strategyName').focus(); return; }
+  if (n < config.minStrategyChars) { showToast('策略說明還差 ' + (config.minStrategyChars - n) + ' 字喔！', 'error'); $('strategy').focus(); return; }
+  saveStepAndGo(3);
+}
+
+/* ===================== 第三關 ===================== */
+function renderCanvasPrompt() {
+  const name = currentStudent ? currentStudent.name : '';
+  const sn = $('strategyName').value.trim() || '（我的策略名稱）';
+  const st = $('strategy').value.trim() || '（我的策略說明）';
+  $('canvasPrompt').textContent =
+`請用 Canvas 幫我做一個「單一網頁」的動畫網站，主題是「三國演義：草船借箭——如果我是曹操」。
+我是國小學生，網頁上的文字請用小學生看得懂的話。
+
+【網站內容】
+1. 開場標題：如果我是曹操：大霧江面退敵記（作者：${name}）
+2. 第一幕「原本的故事」動畫：
+   江面起大霧，孔明的草船（船上綁滿稻草人）一邊擂鼓一邊靠近曹營；
+   曹軍怕有埋伏，只敢一直放箭，箭都插在稻草人上，孔明借到十萬支箭。
+3. 第二幕「我的退敵策略：${sn}」動畫：
+   曹操這樣做：${st}
+   動畫要讓人看出：曹軍成功退敵，而且孔明沒有借到箭。
+4. 比較區：用表格比較「原本的做法」和「我的策略」的結果。
+5. 按鈕：「播放第一幕」、「播放第二幕」、「重新播放」。
+
+【動畫要求】
+- HTML、CSS、JavaScript 全部寫在同一個檔案，不要使用外部圖片，用 emoji 或 CSS 畫出船、霧、稻草人、箭。
+- 霧要有飄動的效果，箭要有飛行的效果。
+- 每一幕下方有旁白文字，一句一句出現。
+- 手機和電腦都能正常觀看，按鈕要大、好按。`;
+}
+function finishStage3() {
+  const all = [...document.querySelectorAll('.chk')].every(c => c.checked);
+  if (!all) { showToast('驗收清單還沒全部打勾喔！', 'error'); return; }
+  if (!$('canvasTitle').value.trim()) { showToast('請填寫你的動畫網站標題', 'error'); $('canvasTitle').focus(); return; }
+  saveStepAndGo(4);
+}
+
+/* ===================== 第四關 ===================== */
+function validateUrl() {
+  const u = $('canvasUrl').value.trim();
+  const e = $('urlErr');
+  if (!isGeminiUrl(u)) {
+    e.textContent = '連結格式不對：要是 https://g.co/gemini/share/… 或 https://gemini.google.com/… 開頭';
+    e.classList.remove('hidden');
+    $('canvasUrl').classList.add('bad');
+    return '';
+  }
+  e.classList.add('hidden');
+  $('canvasUrl').classList.remove('bad');
+  return u;
+}
+function testUrl() { const u = validateUrl(); if (u) window.open(u, '_blank', 'noopener'); }
+function finishStage4() { if (validateUrl()) saveStepAndGo(5); }
+
+/* ===================== 第五關 ===================== */
+function renderReflectPreview() {
+  if (!currentStudent) return;
+  $('reflectPreview').innerHTML = REFLECT_QS.map((r, i) => {
+    const el = $('in_' + r.key);
+    const v = el ? el.value : (currentStudent[r.key] || '');
+    const n = countChars(v), ok = n >= config.minReflectChars;
+    return '<div class="card card-tight"><div class="row between"><b>' + (i + 1) + '. ' + escapeHtml(r.q) + '</b>' +
+      '<span class="tag ' + (ok ? 'tag-green' : 'tag-red') + '">' + (ok ? '✅ ' : '') + n + ' 字</span></div>' +
+      (v ? '<div class="small muted mt-1 clamp-2">' + escapeHtml(v) + '</div>' : '<div class="small muted mt-1">尚未填寫</div>') + '</div>';
+  }).join('');
+}
+function renderReflectForm() {
+  if ($('in_reflect1')) return; // 已建立就保留輸入內容
+  $('reflectForm').innerHTML = REFLECT_QS.map((r, i) =>
+    '<div><label class="label" for="in_' + r.key + '">' + (i + 1) + '. ' + escapeHtml(r.q) + '</label>' +
+    '<textarea class="textarea" id="in_' + r.key + '" placeholder="' + escapeHtml(r.ph) + '" oninput="updateCounter(\'in_' + r.key + '\',\'cnt_' + r.key + '\',config.minReflectChars)">' +
+    escapeHtml(currentStudent[r.key] || '') + '</textarea><div class="counter" id="cnt_' + r.key + '"></div></div>'
+  ).join('');
+  REFLECT_QS.forEach(r => updateCounter('in_' + r.key, 'cnt_' + r.key, config.minReflectChars));
+}
+async function submitReflections() {
+  for (const r of REFLECT_QS) {
+    const n = countChars($('in_' + r.key).value);
+    if (n < config.minReflectChars) {
+      showToast('第 ' + r.key.slice(-1) + ' 題還差 ' + (config.minReflectChars - n) + ' 字喔！', 'error');
+      $('in_' + r.key).focus();
+      return;
+    }
+  }
+  const wasDone = currentStudent.completed;
+  const ok = await saveStepAndGo(TOTAL_STEPS + 1);
+  if (!ok) return;
+  closeSheet();
+  if (!wasDone) {
+    openModal({
+      title: '🏆 闖關成功！',
+      html: '<div class="center"><div class="badge-big">🏹</div><p class="mt-2"><b>' + escapeHtml(currentStudent.name) + '</b> 獲得徽章</p><div class="card-title mt-1">草船神算・曹營軍師</div><p class="small muted mt-2">總經驗值 ' + currentStudent.xp + ' XP，快去作品牆看看其他軍師的妙計吧！</p></div>',
+      actions: [{ label: '🏯 看作品牆', cls: 'btn-primary' }]
+    });
+  } else {
+    showToast('✏️ 心得已更新', 'success');
+  }
+}
+
+/* ===================== 完成 / 作品牆 ===================== */
+function renderDone() {
+  const s = currentStudent;
+  $('doneSummary').textContent = '你的妙計「' + (s.strategyName || '') + '」讓孔明一支箭都借不到！總經驗值 ' + s.xp + ' XP。';
+  $('myWorkLink').href = safeUrl(s.canvasUrl) || '#';
+  loadGallery();
+}
+function loadGallery() {
+  $('galleryBox').innerHTML = '<div class="work"><div class="skel"></div><div class="skel"></div><div class="skel" style="width:50%"></div></div>'.repeat(3);
+  callGAS_JSONP({ action: 'getGallery' }, (err, res) => {
+    if (err || !res.ok) { $('galleryBox').innerHTML = '<div class="feedback ng">⚠️ 作品牆載入失敗</div>'; return; }
+    const list = res.gallery || [];
+    if (!list.length) { $('galleryBox').innerHTML = '<div class="muted">還沒有人分享作品，你是第一位！</div>'; return; }
+    $('galleryBox').innerHTML = list.map(g =>
+      '<div class="work"><div class="row between"><span class="tag tag-blue">' + escapeHtml(g.name) + '</span><span class="small muted">' + escapeHtml(g.date) + '</span></div>' +
+      '<div class="work-title">🎬 ' + escapeHtml(g.canvasTitle || '（未命名作品）') + '</div>' +
+      '<div class="small muted">🛡️ ' + escapeHtml(g.strategyName) + '</div>' +
+      (safeUrl(g.canvasUrl) ? '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(safeUrl(g.canvasUrl)) + '" target="_blank" rel="noopener">開啟作品 ↗</a>' : '') + '</div>'
+    ).join('');
+  });
+}
+
+/* ===================== 教師主控台 ===================== */
+function openTeacherLogin() {
+  openModal({
+    title: '👩‍🏫 教師登入',
+    html: '<label class="label" for="tPwd">教師密碼</label><input class="input" id="tPwd" type="password" autocomplete="current-password"><div class="field-err hidden" id="tErr"></div>',
+    actions: [
+      { label: '取消', cls: 'btn-ghost' },
+      { label: '登入', cls: 'btn-dark', keepOpen: true, onClick: () => {
+        const pwd = $('tPwd').value;
+        if (!pwd) { $('tErr').textContent = '請輸入密碼'; $('tErr').classList.remove('hidden'); return; }
+        teacherPwd = pwd;
+        loadStudents(true);
+      } }
+    ]
+  });
+  setTimeout(() => { const p = $('tPwd'); if (p) { p.focus(); p.onkeydown = e => { if (e.key === 'Enter') $('modalActions').lastChild.click(); }; } }, 50);
+}
+
+function loadStudents(fromLogin) {
+  if (!fromLogin) $('teacherBox').innerHTML = '<div class="card"><div class="skel skel-lg"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:70%"></div></div>';
+  callGAS_JSONP({ action: 'getStudents', pwd: teacherPwd }, (err, res) => {
+    if (err) { showConnectionError(); if (fromLogin) { $('tErr').textContent = '⚠️ 無法連線'; $('tErr').classList.remove('hidden'); } return; }
+    if (!res.ok) {
+      if (fromLogin && $('tErr')) { $('tErr').textContent = res.error || '密碼錯誤'; $('tErr').classList.remove('hidden'); }
+      else showToast(res.error || '讀取失敗', 'error');
+      return;
+    }
+    if (fromLogin) closeModal();
+    allStudents = (res.data || []).sort((a, b) => (b.xp - a.xp) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+    $('viewLogin').classList.add('hidden');
+    $('viewQuest').classList.add('hidden');
+    $('viewTeacher').classList.remove('hidden');
+    $('hamburgerBtn').classList.add('hidden');
+    buildDateFilter();
+    buildFocusField();
+    renderStudents();
+  });
+}
+
+function exitTeacher() {
+  teacherPwd = '';
+  allStudents = [];
+  $('viewTeacher').classList.add('hidden');
+  if (currentStudent) enterQuest(currentStudent); else $('viewLogin').classList.remove('hidden');
+}
+
+function buildDateFilter() {
+  const sel = $('dateFilter');
+  const keep = sel.value;
+  const dates = [...new Set(allStudents.map(s => String(s.updatedAt).slice(0, 10)).filter(Boolean))].sort().reverse();
+  sel.innerHTML = '<option value="">📅 全部日期</option>' + dates.map(d => '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>').join('');
+  if (dates.indexOf(keep) >= 0) sel.value = keep;
+}
+function buildFocusField() {
+  const sel = $('focusField');
+  if (sel.options.length) return;
+  sel.innerHTML = '<option value="">🔍 聚焦：全部欄位</option>' + ANSWER_FIELDS.map(f => '<option value="' + f.key + '">' + f.icon + ' ' + escapeHtml(f.label) + '</option>').join('');
+}
+function setTeacherView(mode) {
+  teacherViewMode = mode;
+  document.querySelectorAll('#viewSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  $('focusField').classList.toggle('hidden', mode !== 'card');
+  renderStudents();
+}
+function filteredStudents() {
+  const d = $('dateFilter').value;
+  return d ? allStudents.filter(s => String(s.updatedAt).slice(0, 10) === d) : allStudents;
+}
+function stepDone(s) { return Math.min(s.step - 1, TOTAL_STEPS); }
+function fieldHtml(f, v, clamp) {
+  if (!v) return '<span class="muted">—</span>';
+  if (f.url) { const u = safeUrl(v); return u ? '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">開啟作品 ↗</a>' : escapeHtml(v); }
+  return '<div class="pre ' + (clamp || '') + '">' + escapeHtml(v) + '</div>';
+}
+
+function renderStats(list) {
+  const done = list.filter(s => s.completed).length;
+  const avg = list.length ? Math.round(list.reduce((a, s) => a + (s.xp || 0), 0) / list.length) : 0;
+  const stats = [
+    { label: '👥 學員人數', n: list.length, box: 'stat stat-blue' },
+    { label: '🏆 已完賽', n: done, box: 'stat stat-green' },
+    { label: '⚔️ 進行中', n: list.length - done, box: 'stat stat-red' },
+    { label: '⭐ 平均 XP', n: avg, box: 'stat stat-gold' }
+  ];
+  $('statsBox').innerHTML = stats.map(s => '<div class="' + s.box + '"><div class="small">' + s.label + '</div><div class="stat-n">' + s.n + '</div></div>').join('');
+}
+
+function renderStudents() {
+  const list = filteredStudents();
+  renderStats(list);
+  if (!list.length) { $('teacherBox').innerHTML = '<div class="card muted center">目前沒有學員資料</div>'; return; }
+  if (teacherViewMode === 'table') renderTable(list);
+  else if (teacherViewMode === 'list') renderList(list);
+  else renderCards(list);
+}
+
+function progressHtml(s) {
+  const d = stepDone(s);
+  return '<div class="row"><div class="mini-bar" style="flex:1"><div class="mini-fill ' + (s.completed ? 'full' : '') + '" style="width:' + (d / TOTAL_STEPS * 100) + '%"></div></div><span class="small">' + d + '/' + TOTAL_STEPS + '</span></div>';
+}
+function kebabHtml(s) {
+  return '<button class="kebab-btn" aria-label="更多動作" onclick="openKebab(event,\'' + escapeHtml(s.account) + '\')">⋮</button>';
+}
+
+function renderTable(list) {
+  $('teacherBox').innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
+    '<th>學員</th><th>進度</th><th>XP</th><th>測驗</th><th>退敵策略</th><th>Canvas</th><th>更新時間</th><th></th></tr></thead><tbody>' +
+    list.map(s =>
+      '<tr><td><b>' + escapeHtml(s.name) + '</b><div class="small muted">' + escapeHtml(s.account) + '</div></td>' +
+      '<td style="min-width:120px">' + progressHtml(s) + '</td>' +
+      '<td>' + (s.xp || 0) + '</td>' +
+      '<td>' + s.quizScore + ' 分<div class="small muted">' + s.quizAttempts + ' 次</div></td>' +
+      '<td style="max-width:240px"><b>' + escapeHtml(s.strategyName) + '</b><div class="small muted clamp-2">' + escapeHtml(s.strategy) + '</div></td>' +
+      '<td>' + fieldHtml(ANSWER_FIELDS[3], s.canvasUrl) + '</td>' +
+      '<td class="small">' + escapeHtml(s.updatedAt) + '</td>' +
+      '<td>' + kebabHtml(s) + '</td></tr>'
+    ).join('') + '</tbody></table></div>';
+}
+
+function renderList(list) {
+  $('teacherBox').innerHTML = '<div class="stack">' + list.map(s =>
+    '<div class="card"><div class="row between"><div><b style="font-size:17px">' + escapeHtml(s.name) + '</b> <span class="small muted">' + escapeHtml(s.account) + '</span> ' +
+    (s.completed ? '<span class="tag tag-green">🏆 完賽</span>' : '<span class="tag">第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關</span>') + ' <span class="tag tag-gold">' + (s.xp || 0) + ' XP</span></div>' + kebabHtml(s) + '</div>' +
+    '<div class="mt-1">' + progressHtml(s) + '</div>' +
+    ANSWER_FIELDS.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s[f.key], 'clamp-4') + '</div>').join('') +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function renderCards(list) {
+  const focus = $('focusField').value;
+  const fields = focus ? ANSWER_FIELDS.filter(f => f.key === focus) : ANSWER_FIELDS;
+  $('teacherBox').innerHTML = '<div class="grid-3">' + list.map(s =>
+    '<div class="card card-tight"><div class="row between"><div><b>' + escapeHtml(s.name) + '</b> ' + (s.completed ? '<span class="tag tag-green">🏆</span>' : '<span class="tag">' + stepDone(s) + '/' + TOTAL_STEPS + '</span>') + '</div>' +
+    '<div class="row"><button class="btn btn-ghost btn-sm" onclick="openStudentDetail(\'' + escapeHtml(s.account) + '\')">全文</button>' + kebabHtml(s) + '</div></div>' +
+    fields.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s[f.key], focus ? '' : 'clamp-4') + '</div>').join('') +
+    '</div>'
+  ).join('') + '</div>';
+}
+
+function findStudent(account) { return allStudents.find(s => s.account === account); }
+
+function openStudentDetail(account) {
+  const s = findStudent(account);
+  if (!s) return;
+  openModal({
+    title: '📜 ' + s.name + ' 的闖關成果',
+    wide: true,
+    html: '<div class="row-wrap"><span class="tag">' + escapeHtml(s.account) + '</span><span class="tag tag-gold">' + s.xp + ' XP</span><span class="tag">測驗最高 ' + s.quizScore + ' 分／' + s.quizAttempts + ' 次</span>' +
+      (s.completed ? '<span class="tag tag-green">🏆 完賽</span>' : '<span class="tag">第 ' + Math.min(s.step, TOTAL_STEPS) + ' 關</span>') + '</div>' +
+      ANSWER_FIELDS.map(f => '<div class="field-block"><div class="field-label">' + f.icon + ' ' + escapeHtml(f.label) + '</div>' + fieldHtml(f, s[f.key]) + '</div>').join('') +
+      '<div class="small muted mt-2">建立：' + escapeHtml(s.createdAt) + '｜更新：' + escapeHtml(s.updatedAt) + '</div>'
+  });
+}
+
+/* Kebab 三點選單 */
+function openKebab(ev, account) {
+  ev.stopPropagation();
+  const m = $('kebabMenu');
+  m.innerHTML =
+    '<button class="kebab-item" onclick="closeKebab();openStudentDetail(\'' + escapeHtml(account) + '\')">📜 看全文</button>' +
+    '<button class="kebab-item danger" onclick="closeKebab();confirmReset(\'' + escapeHtml(account) + '\')">♻️ 重設進度</button>';
+  m.classList.remove('hidden');
+  const r = ev.currentTarget.getBoundingClientRect();
+  const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) + 'px';
+  m.style.top = (r.bottom + h + 8 > window.innerHeight ? r.top - h - 4 : r.bottom + 4) + 'px';
+}
+function closeKebab() { $('kebabMenu').classList.add('hidden'); }
+document.addEventListener('click', e => { if (!e.target.closest('#kebabMenu')) closeKebab(); });
+window.addEventListener('scroll', closeKebab, true);
+
+function confirmReset(account) {
+  const s = findStudent(account);
+  if (!s) return;
+  openModal({
+    title: '♻️ 確定要重設進度？',
+    html: '<p>將清除 <b>' + escapeHtml(s.name) + '</b>（' + escapeHtml(s.account) + '）的所有闖關內容與經驗值，回到第一關。</p><p class="small muted mt-1">此動作無法復原。</p>',
+    actions: [
+      { label: '取消', cls: 'btn-ghost' },
+      { label: '確定重設', cls: 'btn-primary', onClick: () => doReset(account) }
+    ]
+  });
+}
+async function doReset(account) {
+  try {
+    const res = await callGAS_POST({ action: 'resetStudent', pwd: teacherPwd, account: account });
+    if (!res.ok) { showToast(res.error || '重設失敗', 'error'); return; }
+    showToast('已重設 ' + res.student.name + ' 的進度', 'success');
+    loadStudents();
+  } catch (e) { showToast('⚠️ 重設失敗', 'error'); }
+}
+
+/* ===================== 初始化 ===================== */
+(function init() {
+  renderVersion();
+  applyConfig();
+  loadConfig();
+  const last = lsGet('cc_last_account');
+  if (last) $('loginAccount').value = last;
+  $('loginName').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  $('loginAccount').addEventListener('keydown', e => { if (e.key === 'Enter') $('loginName').focus(); });
+  $('canvasUrl').addEventListener('input', () => { $('urlErr').classList.add('hidden'); $('canvasUrl').classList.remove('bad'); });
+})();
+</script>
+</body>
+</html>
