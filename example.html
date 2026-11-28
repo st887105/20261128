@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>範例｜如果我是曹操：大霧江面退敵記</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;background:#eef2f7;color:#1c2340;line-height:1.7}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+.ribbon{background:#c9962b;color:#fff;text-align:center;font-size:14px;padding:6px}
+header{text-align:center;padding:18px 0 8px}
+h1{font-size:28px;font-weight:900;color:#16325c}
+.author{color:#47506e;font-size:14px}
+.card{background:#fff;border:1px solid #d8deea;border-radius:16px;padding:16px;margin-top:16px;box-shadow:0 4px 18px rgba(22,50,92,.08)}
+h2{font-size:20px;color:#16325c;margin-bottom:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{min-height:48px;padding:0 20px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:#16325c}
+.btn.red{background:#b8322a}.btn.ghost{background:#fff;color:#16325c;border:1.5px solid #c5d5ee}
+.btn:active{transform:scale(.97)}
+
+/* 舞台 */
+.stage{position:relative;height:340px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#9fb3cc 0%,#7d97b8 45%,#36577f 46%,#1e3a63 100%)}
+.wave{position:absolute;left:0;right:0;top:46%;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 20px,transparent 20px 40px);animation:wave 3s linear infinite}
+@keyframes wave{to{background-position:40px 0}}
+.camp{position:absolute;right:10px;top:22%;text-align:center;font-size:34px;line-height:1.1;z-index:2}
+.camp small{display:block;font-size:12px;color:#fff;background:rgba(0,0,0,.35);border-radius:6px;padding:1px 6px;margin-top:2px}
+.archers{font-size:22px}
+.boat{position:absolute;top:44%;font-size:38px;left:-120px;transition:left 3.5s ease-in-out,transform .6s;z-index:3;white-space:nowrap}
+.boat .straw{position:absolute;left:6px;top:-22px;font-size:20px}
+.boat .stuck{position:absolute;left:2px;top:-10px;font-size:13px;color:#4a2b10;letter-spacing:-3px}
+.boat .fire{position:absolute;left:4px;top:-34px;font-size:26px;display:none;animation:flick .3s infinite alternate}
+@keyframes flick{to{transform:scale(1.15)}}
+.arrow{position:absolute;height:3px;width:34px;background:#3b2a1a;z-index:4;border-radius:2px}
+.arrow::before{content:'';position:absolute;left:-7px;top:-4px;border:5.5px solid transparent;border-right:8px solid #3b2a1a}
+.arrow.fire{background:#e2561f}
+.arrow.fire::before{border-right-color:#e2561f}
+.arrow.fire::after{content:'🔥';position:absolute;left:-18px;top:-12px;font-size:14px}
+.fog{position:absolute;inset:-20%;background:radial-gradient(ellipse at 30% 50%,rgba(255,255,255,.85),transparent 55%),radial-gradient(ellipse at 75% 40%,rgba(255,255,255,.75),transparent 50%),radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.7),transparent 55%);z-index:5;pointer-events:none;animation:drift 9s ease-in-out infinite alternate;transition:opacity 2.5s}
+.fog.f2{animation-duration:13s;animation-direction:alternate-reverse;opacity:.7}
+@keyframes drift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.counter{position:absolute;left:10px;top:10px;z-index:6;background:rgba(255,255,255,.9);border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700}
+.counter b{color:#b8322a;font-size:18px}
+.drum{position:absolute;right:90px;top:16%;font-size:26px;z-index:6;opacity:0}
+.drum.beat{animation:beat .4s infinite alternate;opacity:1}
+@keyframes beat{to{transform:scale(1.25)}}
+.bubble{position:absolute;right:70px;top:4%;z-index:7;background:#fff;border-radius:12px;padding:6px 10px;font-size:14px;font-weight:700;max-width:220px;box-shadow:0 4px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .4s}
+.bubble.show{opacity:1}
+.narr{min-height:84px;margin-top:12px;background:#f4f7fb;border-radius:12px;padding:10px 14px;font-size:17px}
+.narr p{animation:fadein .5s}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid #d8deea;padding:10px;text-align:left;vertical-align:top}
+th{background:#eef2f7}
+.win{color:#2f7d4f;font-weight:700}.lose{color:#b8322a;font-weight:700}
+footer{text-align:center;color:#7a829c;font-size:13px;padding:20px 0}
+@media(max-width:600px){h1{font-size:22px}.stage{height:280px}.camp{font-size:26px}.boat{font-size:30px}.narr{font-size:15px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="ribbon">📖 這是老師做的「範例作品」，你的作品要用自己的策略喔！</div>
+<div class="wrap">
+  <header>
+    <h1>如果我是曹操：大霧江面退敵記</h1>
+    <div class="author">作者：車城國小範例軍師｜策略：鼓聲不射・火箭破草船</div>
+  </header>
+
+  <div class="card">
+    <div class="stage" id="stage">
+      <div class="wave"></div>
+      <div class="counter">孔明借到的箭：<b id="count">0</b> 支</div>
+      <div class="camp">🏯<div class="archers">🏹🏹🏹</div><small>曹營</small></div>
+      <div class="drum" id="drum">🥁</div>
+      <div class="bubble" id="bubble"></div>
+      <div class="boat" id="boat1" style="top:44%"><span class="fire">🔥</span><span class="straw">🌾🌾</span><span class="stuck" id="stuck1"></span>⛵</div>
+      <div class="boat" id="boat2" style="top:62%"><span class="fire">🔥</span><span class="straw">🌾🌾</span><span class="stuck" id="stuck2"></span>⛵</div>
+      <div class="boat" id="boat3" style="top:78%"><span class="fire">🔥</span><span class="straw">🌾🌾</span><span class="stuck" id="stuck3"></span>⛵</div>
+      <div class="fog" id="fog1"></div>
+      <div class="fog f2" id="fog2"></div>
+    </div>
+    <div class="narr" id="narr"><p>按下按鈕，開始播放動畫 ▶</p></div>
+    <div class="btns">
+      <button class="btn" onclick="play(1)">▶ 播放第一幕：原本的故事</button>
+      <button class="btn red" onclick="play(2)">▶ 播放第二幕：我的退敵策略</button>
+      <button class="btn ghost" onclick="reset(true)">🔄 重新播放</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ 我的退敵策略：鼓聲不射・火箭破草船</h2>
+    <p>聽到鼓聲先不要放箭，只叫士兵也一起擂鼓，讓對方以為我們準備好了。等霧變薄看得到草船，再派弓箭手射幾支火箭，把船上的稻草點燃。這樣孔明的船會著火逃走，一支箭都借不到，我們也不用派船出去冒險。</p>
+  </div>
+
+  <div class="card">
+    <h2>📊 原本的做法 vs. 我的策略</h2>
+    <table>
+      <tr><th></th><th>原本曹操的做法</th><th>我的策略</th></tr>
+      <tr><td>聽到鼓聲</td><td>怕有埋伏，命令弓箭手一直放箭</td><td>先不放箭，也擂鼓回應，冷靜觀察</td></tr>
+      <tr><td>用了多少箭</td><td>十萬多支</td><td>只有幾支火箭</td></tr>
+      <tr><td>孔明借到的箭</td><td class="lose">十萬多支 😱</td><td class="win">0 支 🎉</td></tr>
+      <tr><td>結果</td><td class="lose">箭被借走，還被嘲笑</td><td class="win">草船著火撤退，成功退敵</td></tr>
+      <tr><td>可能的風險</td><td>浪費大量武器</td><td>霧一直不散就看不到船，要有耐心等</td></tr>
+    </table>
+  </div>
+  <footer>範例作品｜車城國小資訊老師徐吉德整理製作@2026</footer>
+</div>
+
+<script>
+const SCRIPTS = {
+  1: [
+    '天還沒亮，長江上起了大霧，什麼都看不清楚……',
+    '孔明的二十艘草船，船上綁滿稻草人，一邊擂鼓一邊靠近曹營。',
+    '曹操說：「霧這麼大，一定有埋伏！不准出船，給我放箭！」',
+    '一萬多名弓箭手拚命放箭，箭全都插在稻草人上。',
+    '太陽出來、霧散了，孔明帶著十萬多支箭笑著回去了！'
+  ],
+  2: [
+    '同樣的大霧，同樣的草船，又擂著鼓靠近了……',
+    '這次曹操說：「先別放箭！我們也擂鼓，讓他以為我們準備好了。」',
+    '孔明等了好久，一支箭都沒拿到。霧慢慢變薄了……',
+    '「看到了！射火箭，瞄準稻草！」只射了幾支火箭。',
+    '稻草燒起來了！草船急忙撤退——孔明這次一支箭都沒借到！'
+  ]
+};
+let timers = [], arrowTimer = null, count = 0;
+const $ = id => document.getElementById(id);
+const boats = [1, 2, 3].map(i => $('boat' + i));
+function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+function narr(t) { $('narr').innerHTML = '<p>' + t + '</p>'; }
+function setCount(n) { count = n; $('count').textContent = n.toLocaleString(); }
+function bubble(t) { const b = $('bubble'); if (t) { b.textContent = t; b.classList.add('show'); } else b.classList.remove('show'); }
+function fog(on) { $('fog1').style.opacity = on ? 1 : 0.15; $('fog2').style.opacity = on ? 0.7 : 0.05; }
+
+function reset(replayHint) {
+  timers.forEach(clearTimeout); timers = [];
+  clearInterval(arrowTimer); arrowTimer = null;
+  document.querySelectorAll('.arrow').forEach(a => a.remove());
+  boats.forEach((b, i) => {
+    b.style.transition = 'none'; b.style.left = '-120px'; b.style.transform = '';
+    b.querySelector('.fire').style.display = 'none';
+    $('stuck' + (i + 1)).textContent = '';
+    void b.offsetWidth; b.style.transition = '';
+  });
+  $('drum').classList.remove('beat');
+  bubble(''); fog(true); setCount(0);
+  if (replayHint) narr('按下按鈕，開始播放動畫 ▶');
+}
+
+function shoot(fire) {
+  const stage = $('stage');
+  const target = boats[Math.floor(Math.random() * boats.length)];
+  const a = document.createElement('div');
+  a.className = 'arrow' + (fire ? ' fire' : '');
+  const startX = stage.clientWidth - 80, endX = target.offsetLeft + 30;
+  const y = target.offsetTop + 4 + Math.random() * 10;
+  a.style.left = startX + 'px'; a.style.top = (stage.clientHeight * 0.3) + 'px';
+  stage.appendChild(a);
+  a.animate([
+    { left: startX + 'px', top: (stage.clientHeight * 0.3) + 'px' },
+    { left: endX + 'px', top: y + 'px' }
+  ], { duration: fire ? 1600 : 700, easing: 'ease-in', fill: 'forwards' }).onfinish = () => {
+    a.remove();
+    if (fire) { target.querySelector('.fire').style.display = 'block'; }
+    else {
+      const s = $('stuck' + (boats.indexOf(target) + 1));
+      if (s.textContent.length < 8) s.textContent += '|';
+      setCount(Math.min(100000, count + 1700));
+    }
+  };
+}
+
+function boatsIn() { boats.forEach((b, i) => later(() => { b.style.left = (18 + i * 6) + '%'; }, i * 300)); }
+function boatsOut() { boats.forEach(b => { b.style.transform = 'scaleX(-1)'; b.style.left = '-140px'; }); }
+
+function play(act) {
+  reset(false);
+  const s = SCRIPTS[act];
+  narr(s[0]);
+  boatsIn();
+  later(() => { narr(s[1]); $('drum').classList.add('beat'); }, 2600);
+  if (act === 1) {
+    later(() => { narr(s[2]); bubble('霧這麼大，一定有埋伏！放箭！'); }, 5200);
+    later(() => { narr(s[3]); bubble(''); arrowTimer = setInterval(() => { shoot(false); shoot(false); }, 220); }, 7600);
+    later(() => { clearInterval(arrowTimer); setCount(100000); fog(false); narr(s[4]); $('drum').classList.remove('beat'); boatsOut(); }, 13500);
+  } else {
+    later(() => { narr(s[1]); bubble('先別放箭！我們也擂鼓！'); }, 2700);
+    later(() => { narr(s[2]); bubble(''); fog(false); }, 6800);
+    later(() => { narr(s[3]); bubble('射火箭！瞄準稻草！'); shoot(true); later(() => shoot(true), 400); later(() => shoot(true), 800); }, 10000);
+    later(() => { narr(s[4]); bubble('一支箭都不給你！'); $('drum').classList.remove('beat'); boatsOut(); }, 13200);
+  }
+}
+</script>
+</body>
+</html>
