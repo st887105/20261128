@@ -143,6 +143,19 @@ img{max-width:100%}
 .chip:active{transform:scale(.97)}
 .example-box{background:var(--gold-bg);border:1px solid #efd9a2;border-radius:12px;padding:14px 16px}
 
+/* ---------- 學習單 / 語音 ---------- */
+.ws-sec{margin-top:22px}
+.ws-sec-title{font-family:'Noto Serif TC',serif;font-weight:900;font-size:18px;color:var(--river);display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;border-left:5px solid var(--red);padding-left:10px}
+.ws-item{margin-top:10px}
+.ws-mark{flex-shrink:0}
+.voice-wrap{position:relative}
+.voice-wrap .input{padding-right:54px}
+.voice-wrap .textarea{padding-right:54px}
+.mic-btn{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;background:#e4ecf8;font-size:18px;display:flex;align-items:center;justify-content:center}
+.mic-btn:hover{background:#d3e0f3}
+.mic-btn.on{background:var(--red);animation:micpulse 1s infinite}
+@keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(184,50,42,.5)}100%{box-shadow:0 0 0 12px rgba(184,50,42,0)}}
+
 /* ---------- Video ---------- */
 .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -274,10 +287,11 @@ img{max-width:100%}
         <p class="card-sub">孔明趁著大霧，把綁滿稻草人的船開到曹營前擂鼓吶喊……這次，換你當曹操的軍師！用 Gemini 想出退敵妙計，再用 Canvas 做成動畫網站，讓孔明一支箭都借不到！</p>
         <div class="scene small">
           📺 第一關　看影片答題<br>
-          🧠 第二關　用 Gemini 想出曹操退敵策<br>
-          🎬 第三關　用 Canvas 做退敵動畫網站<br>
-          🔗 第四關　把作品連結分享到作品牆<br>
-          ✍️ 第五關　發表操作心得，完成闖關
+          🧠 第二關　到因材網問專屬 e度軍師，想出退敵策<br>
+          📜 第三關　完成戰略學習單（可語音輸入、自動存檔）<br>
+          🎬 第四關　用 Canvas 做退敵動畫網站<br>
+          🔗 第五關　把作品連結分享到作品牆<br>
+          ✍️ 第六關　發表操作心得，完成闖關
         </div>
       </div>
       <div class="card stack">
@@ -309,7 +323,7 @@ img{max-width:100%}
             <div class="small muted" id="passportInfo"></div>
           </div>
         </div>
-        <span class="tag tag-gold" id="xpTag">0 XP</span>
+        <div class="row-wrap" style="justify-content:flex-end"><span class="tag" id="saveStatus">☁️ 自動存檔</span><span class="tag tag-gold" id="xpTag">0 XP</span></div>
       </div>
       <div class="xp-bar mt-2"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
     </div>
@@ -321,9 +335,9 @@ img{max-width:100%}
       <div class="card stack">
         <div class="row-wrap"><span class="tag tag-blue">第一關</span><span class="tag">+100 XP</span></div>
         <div class="card-title">📺 草船借箭偵查兵</div>
-        <p class="card-sub">先看影片 <b id="videoRange">10:40 – 13:20</b> 的「草船借箭」片段，再回答下面的問題。全部答對才能前往下一關，答錯可以再試！</p>
+        <p class="card-sub">先看影片 <b id="videoRange">10:14 – 13:27</b> 的「草船借箭」片段，再回答下面的問題。全部答對才能前往下一關，答錯可以再試！</p>
         <div class="video"><iframe id="videoFrame" title="草船借箭影片" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
-        <div class="small muted">影片播不出來？<a id="videoLink" href="#" target="_blank" rel="noopener">點這裡到 YouTube 觀看</a>（從 10:40 看到 13:20）</div>
+        <div class="small muted">影片播不出來？<a id="videoLink" href="#" target="_blank" rel="noopener">點這裡到 YouTube 觀看</a>（從 <span id="videoRange2">10:14 看到 13:27</span>）</div>
         <div class="section-title mt-2">📝 隨堂偵查題</div>
         <div id="quizBox"><div class="skel skel-lg"></div><div class="skel skel-lg"></div><div class="skel skel-lg"></div></div>
         <div id="quizResult" class="hidden"></div>
@@ -341,8 +355,30 @@ img{max-width:100%}
         <div class="card-title">🧠 如果我是曹操</div>
         <div class="scene">🌫️ 天還沒亮，江面上起了大霧，什麼都看不清楚。突然，霧裡傳來「咚咚咚」的擂鼓聲和吶喊聲——有敵船來偷襲了！<br><b>你是曹操，要怎麼做才能「成功退敵」，又「不讓孔明借到箭」？</b></div>
 
-        <details class="acc" open>
-          <summary>步驟 1：複製提示詞，請 Gemini 當你的軍師</summary>
+        <details class="acc ok" open>
+          <summary>步驟 1：到因材網召喚專屬 e度軍師 ⭐ 推薦</summary>
+          <div class="acc-body stack">
+            <div class="example-box">
+              <div class="small muted">老師幫你準備的專屬 e度</div>
+              <div style="font-weight:700;font-size:17px">🤖 曹營軍師 e度：草船借箭破敵智囊任務</div>
+            </div>
+            <div class="small">
+              ① 按下方按鈕開啟<b>因材網</b>，用學校帳號（教育雲端帳號或縣市帳號）登入<br>
+              ② 找到「<b>e度</b>」學習夥伴，選擇老師指派的專屬 e度「<b>曹營軍師 e度：草船借箭破敵智囊任務</b>」<br>
+              ③ 依序把下面三道「主公指令」複製貼給 e度，跟軍師討論
+            </div>
+            <div class="row-wrap">
+              <a class="btn btn-dark btn-sm" href="https://adl.edu.tw/" target="_blank" rel="noopener">🏫 開啟因材網</a>
+              <a class="btn btn-ghost btn-sm" href="https://adl.edu.tw/HomePage/login/" target="_blank" rel="noopener">🔑 因材網登入頁</a>
+            </div>
+            <div class="section-title" style="font-size:15px">📜 主公指令（點一下就複製）</div>
+            <div class="chips" id="chipsEdu"></div>
+            <div class="small muted">💡 e度每次只會回答 2～4 句，並問你一個問題。認真回答它，軍師會越討論越厲害！</div>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>（備案）因材網進不去？改用 Gemini 當軍師</summary>
           <div class="acc-body stack">
             <div class="prompt-box" id="geminiPrompt"></div>
             <div class="row-wrap">
@@ -354,7 +390,7 @@ img{max-width:100%}
         </details>
 
         <details class="acc" open>
-          <summary>💬 追問建議詞：點一下就複製，貼給 Gemini 繼續問</summary>
+          <summary>💬 追問建議詞：點一下就複製，貼給 e度（或 Gemini）繼續問</summary>
           <div class="acc-body"><div class="chips" id="chips2"></div></div>
         </details>
 
@@ -377,26 +413,45 @@ img{max-width:100%}
           <div class="acc-body stack">
             <div>
               <label class="label" for="strategyName">策略名稱（幫你的妙計取個名字）</label>
-              <input class="input" id="strategyName" maxlength="20" placeholder="火燒草船計">
+              <input class="input" data-voice="1" id="strategyName" maxlength="20" placeholder="火燒草船計">
             </div>
             <div>
-              <label class="label" for="strategy">策略說明：曹操要怎麼做？為什麼能退敵又不讓孔明借到箭？</label>
-              <textarea class="textarea" id="strategy" placeholder="我會先……，因為……，這樣孔明就……" oninput="updateCounter('strategy','strategyCounter',config.minStrategyChars)"></textarea>
+              <label class="label" for="strategy">策略說明（50～80 字）：寫清楚「怎麼做」以及「為什麼能破解孔明」</label>
+              <textarea class="textarea" data-voice="1" id="strategy" placeholder="我會先……，因為……，這樣孔明就……" oninput="updateCounter('strategy','strategyCounter',config.minStrategyChars)"></textarea>
               <div class="counter" id="strategyCounter"></div>
             </div>
           </div>
         </details>
         <div class="row-wrap">
           <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
-          <button class="btn btn-primary" onclick="finishStage2()">完成，前往第三關 →</button>
+          <button class="btn btn-primary" onclick="finishStage2()">完成，前往第三關：戰略學習單 →</button>
         </div>
       </div>
     </div>
 
-    <!-- 第三關 -->
+    <!-- 第三關：戰略學習單 -->
     <div class="stage hidden" id="stage-3">
       <div class="card stack">
-        <div class="row-wrap"><span class="tag tag-blue">第三關</span><span class="tag">+100 XP</span></div>
+        <div class="row-wrap"><span class="tag tag-blue">第三關</span><span class="tag">+100 XP</span><span class="tag tag-green" id="wsSaveTag">☁️ 自動存檔中</span></div>
+        <div class="card-title">📜 曹營軍師戰略學習單</div>
+        <p class="card-sub">照著學習單一題一題作答。每打一個字都會<b>自動存檔</b>，下次登入會從你還沒寫完的地方繼續。不想打字？按 <b>🎤</b> 用說的！</p>
+        <div>
+          <div class="row between small"><span>完成進度</span><span id="wsProgressText">0 / 0</span></div>
+          <div class="xp-bar mt-1"><div class="xp-fill" id="wsProgressFill" style="width:0%"></div></div>
+        </div>
+        <div id="wsBox"></div>
+        <div class="row-wrap">
+          <button class="btn btn-ghost" onclick="saveDraft()">💾 立即存檔</button>
+          <button class="btn btn-ghost" onclick="jumpToFirstUnanswered(true)">🔎 跳到還沒寫的題目</button>
+          <button class="btn btn-primary" onclick="finishStage3()">學習單完成，前往第四關 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 第四關 -->
+    <div class="stage hidden" id="stage-4">
+      <div class="card stack">
+        <div class="row-wrap"><span class="tag tag-blue">第四關</span><span class="tag">+100 XP</span></div>
         <div class="card-title">🎬 Canvas 動畫導演</div>
         <p class="card-sub">把你的退敵策略變成一個「會動的網站」！系統已經幫你把策略放進提示詞裡了。</p>
 
@@ -435,19 +490,19 @@ img{max-width:100%}
         </div>
         <div>
           <label class="label" for="canvasTitle">我的動畫網站標題</label>
-          <input class="input" id="canvasTitle" maxlength="40" placeholder="如果我是曹操：大霧江面退敵記">
+          <input class="input" data-voice="1" id="canvasTitle" maxlength="40" placeholder="如果我是曹操：大霧江面退敵記">
         </div>
         <div class="row-wrap">
           <button class="btn btn-ghost" onclick="saveDraft()">💾 暫存</button>
-          <button class="btn btn-primary" onclick="finishStage3()">完成，前往第四關 →</button>
+          <button class="btn btn-primary" onclick="finishStage4()">完成，前往第五關 →</button>
         </div>
       </div>
     </div>
 
-    <!-- 第四關 -->
-    <div class="stage hidden" id="stage-4">
+    <!-- 第五關 -->
+    <div class="stage hidden" id="stage-5">
       <div class="card stack">
-        <div class="row-wrap"><span class="tag tag-blue">第四關</span><span class="tag">+100 XP</span></div>
+        <div class="row-wrap"><span class="tag tag-blue">第五關</span><span class="tag">+100 XP</span></div>
         <div class="card-title">🔗 送出戰報：分享作品連結</div>
         <details class="acc" open>
           <summary>怎麼拿到 Canvas 分享連結？</summary>
@@ -466,15 +521,15 @@ img{max-width:100%}
         </div>
         <div class="row-wrap">
           <button class="btn btn-ghost" onclick="testUrl()">🔍 測試開啟</button>
-          <button class="btn btn-primary" onclick="finishStage4()">送出連結，前往第五關 →</button>
+          <button class="btn btn-primary" onclick="finishStage5()">送出連結，前往第六關 →</button>
         </div>
       </div>
     </div>
 
-    <!-- 第五關 -->
-    <div class="stage hidden" id="stage-5">
+    <!-- 第六關 -->
+    <div class="stage hidden" id="stage-6">
       <div class="card stack">
-        <div class="row-wrap"><span class="tag tag-blue">第五關</span><span class="tag">+100 XP</span></div>
+        <div class="row-wrap"><span class="tag tag-blue">第六關</span><span class="tag">+100 XP</span></div>
         <div class="card-title">✍️ 軍師心得發表會</div>
         <p class="card-sub">最後一關！回答三個問題，每題至少 <b class="minReflect">30</b> 字，把你的操作心得分享給大家。</p>
         <div class="stack" id="reflectPreview"></div>
@@ -483,7 +538,7 @@ img{max-width:100%}
     </div>
 
     <!-- 完成 -->
-    <div class="stage hidden" id="stage-6">
+    <div class="stage hidden" id="stage-7">
       <div class="card stack center">
         <div class="badge-big">🏹</div>
         <div class="card-title">闖關完成！你是「草船神算・曹營軍師」</div>
@@ -585,22 +640,24 @@ img{max-width:100%}
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzKsaZN7F2aKXBCcb1MRDDL4vKRW6y0PQn6w0fa-LFpVvfUcC1pab_mVpqTKAKc0H-W/exec';
 // 範例網站：預設為同資料夾的 example.html；若老師在 Canvas 做好示範並「建立公開連結」，可改貼 https://g.co/gemini/share/… 網址
 const EXAMPLE_SITE_URL = 'example.html';
-const APP_VERSION = 'v1.1';
+const APP_VERSION = 'v1.2';
 const CHANGELOG = [
+  { version: 'v1.2', date: '2026-11-30', desc: '改為六關：第二關改到因材網問專屬「曹營軍師 e度」（Gemini 為備案）；新增第三關「曹營軍師戰略學習單」（文本解碼、策略推演、四幕分鏡、戰略大會考），支援語音輸入、自動存檔與從未完成處繼續作答；影片區段改為 10:14–13:27；Canvas 提示詞自動帶入學習單的四幕分鏡。' },
   { version: 'v1.1', date: '2026-11-28', desc: '填入正式 GAS 網址；新增範例網站（example.html）與第二關範例策略；第二、三關加入可點擊複製的提示詞建議；第四關擋下 gemini.google.com/app/ 私人對話網址，提醒改用公開分享連結。' },
   { version: 'v1.0', date: '2026-11-28', desc: '初版：五關闖關（影片測驗 → Gemini 曹操退敵策 → Canvas 動畫網站 → 分享連結 → 操作心得），PTC 帳號登入、班級作品牆、教師主控台表格／清單／圖卡三檢視與重設進度。' }
 ];
-const TOTAL_STEPS = 5;
+const TOTAL_STEPS = 6;
 const XP_PER_STEP = 100;
 const STAGES = [
   { n: 1, icon: '📺', title: '看影片答題' },
-  { n: 2, icon: '🧠', title: 'Gemini 退敵策' },
-  { n: 3, icon: '🎬', title: 'Canvas 動畫' },
-  { n: 4, icon: '🔗', title: '分享連結' },
-  { n: 5, icon: '✍️', title: '操作心得' }
+  { n: 2, icon: '🧠', title: 'e度軍師問計' },
+  { n: 3, icon: '📜', title: '戰略學習單' },
+  { n: 4, icon: '🎬', title: 'Canvas 動畫' },
+  { n: 5, icon: '🔗', title: '分享連結' },
+  { n: 6, icon: '✍️', title: '操作心得' }
 ];
 const REFLECT_QS = [
-  { key: 'reflect1', q: 'Gemini 幫我想到哪些退敵策略？我最後選了哪一個？為什麼？', ph: 'Gemini 給了我……，我選了……，因為……' },
+  { key: 'reflect1', q: 'e度軍師（或 Gemini）幫我想到哪些退敵策略？我最後選了哪一個？為什麼？', ph: 'e度給了我……，我選了……，因為……' },
   { key: 'reflect2', q: '用 Canvas 做動畫網站時，我遇到最難的地方是什麼？我怎麼解決？', ph: '最難的是……，後來我跟 Gemini 說……' },
   { key: 'reflect3', q: '如果再做一次，我會怎麼修改提示詞，讓作品更好？', ph: '我會在提示詞加上……' }
 ];
@@ -611,6 +668,11 @@ const PROMPT_CHIPS_2 = [
   '大霧天看不清楚，曹操有什麼方法可以知道敵船在哪裡？',
   '請用曹操的口氣，把我選的策略說成一道軍令',
   '我的策略是：（寫上你的想法），請幫我找出漏洞'
+];
+const PROMPT_CHIPS_EDU = [
+  '軍師！江面大霧瀰漫，敵軍擂鼓吶喊看不清虛實。請為我分析 3 個既能退敵、又絕不讓敵軍借走一支箭的策略！',
+  '軍師！若我軍採用這個計策，諸葛亮可能會如何反擊？我們的計畫有哪些潛在的漏洞？',
+  '就用這個計策！請幫我整理策略說明與 Canvas 動畫分鏡腳本！'
 ];
 const PROMPT_CHIPS_3 = [
   '請把霧做得更濃，而且慢慢飄動、散開',
@@ -626,6 +688,7 @@ const PROMPT_CHIPS_3 = [
 const ANSWER_FIELDS = [
   { key: 'strategyName', label: '退敵策略名稱', icon: '🛡️' },
   { key: 'strategy', label: '退敵策略說明', icon: '📜' },
+  { key: 'worksheet', label: '戰略學習單', icon: '📜', ws: true },
   { key: 'canvasTitle', label: 'Canvas 網站標題', icon: '🎬' },
   { key: 'canvasUrl', label: 'Canvas 連結', icon: '🔗', url: true },
   { key: 'reflect1', label: '心得一：策略選擇', icon: '💭' },
@@ -633,7 +696,7 @@ const ANSWER_FIELDS = [
   { key: 'reflect3', label: '心得三：下次怎麼改', icon: '🔧' }
 ];
 
-let config = { youtubeId: '4QlIW54dbxg', startSec: 640, endSec: 800, passScore: 0, minStrategyChars: 40, minReflectChars: 30 };
+let config = { youtubeId: '4QlIW54dbxg', startSec: 614, endSec: 807, passScore: 0, minStrategyChars: 40, minReflectChars: 30 };
 let currentStudent = null;
 let questions = [];
 let viewStep = 1;
@@ -790,6 +853,7 @@ function applyConfig() {
   if ($('videoFrame').getAttribute('src') !== src) $('videoFrame').setAttribute('src', src);
   $('videoLink').href = 'https://www.youtube.com/watch?v=' + id + (config.startSec ? '&t=' + config.startSec + 's' : '');
   $('videoRange').textContent = fmtSec(config.startSec) + ' – ' + fmtSec(config.endSec);
+  $('videoRange2').textContent = fmtSec(config.startSec) + ' 看到 ' + fmtSec(config.endSec);
   document.querySelectorAll('.minReflect').forEach(el => el.textContent = config.minReflectChars);
   updateCounter('strategy', 'strategyCounter', config.minStrategyChars);
 }
@@ -825,6 +889,8 @@ function logout() {
   ['strategyName', 'strategy', 'canvasTitle', 'canvasUrl'].forEach(k => $(k).value = '');
   document.querySelectorAll('.chk').forEach(c => c.checked = false);
   $('reflectForm').innerHTML = '';
+  wsAnswers = {}; wsRendered = false; $('wsBox').innerHTML = '';
+  stopVoice();
   window.scrollTo(0, 0);
 }
 
@@ -846,7 +912,10 @@ function enterQuest(student) {
 function fillFieldsFromStudent() {
   const s = currentStudent;
   ['strategyName', 'strategy', 'canvasTitle', 'canvasUrl'].forEach(k => $(k).value = s[k] || '');
-  if (s.step > 3) document.querySelectorAll('.chk').forEach(c => c.checked = true);
+  if (s.step > 4) document.querySelectorAll('.chk').forEach(c => c.checked = true);
+  wsAnswers = parseWs(s.worksheet);
+  mergeLocalDraft();
+  wsRendered = false;
   updateCounter('strategy', 'strategyCounter', config.minStrategyChars);
 }
 
@@ -861,6 +930,7 @@ function collectCurrentFields() {
     const el = $('in_' + r.key);
     f[r.key] = el ? el.value : (currentStudent[r.key] || '');
   });
+  f.worksheet = JSON.stringify(Object.assign({}, wsAnswers, { _complete: wsComplete(), _updated: Date.now() }));
   if (f.canvasUrl && (!isGeminiUrl(f.canvasUrl) || /gemini\.google\.com\/(u\/\d+\/)?app(\/|\?|$)/i.test(f.canvasUrl))) delete f.canvasUrl; // 格式錯的連結不送，避免整筆存檔失敗
   return f;
 }
@@ -895,7 +965,7 @@ function renderDrawer() {
     return '<button class="drawer-item ' + state + '" onclick="closeDrawer();goStage(' + st.n + ')">' +
       (st.n < currentStudent.step ? '✅' : (state === 'locked' ? '🔒' : st.icon)) + ' 第' + st.n + '關｜' + escapeHtml(st.title) + '</button>';
   }).join('');
-  if (currentStudent.completed) html += '<button class="drawer-item ' + (viewStep === 6 ? 'active' : '') + '" onclick="closeDrawer();goStage(6)">🏯 完成畫面與作品牆</button>';
+  if (currentStudent.completed) html += '<button class="drawer-item ' + (viewStep === 7 ? 'active' : '') + '" onclick="closeDrawer();goStage(7)">🏯 完成畫面與作品牆</button>';
   $('drawerList').innerHTML = html;
 }
 
@@ -906,23 +976,36 @@ function goStage(n) {
   document.querySelectorAll('.stage').forEach(el => el.classList.add('hidden'));
   $('stage-' + n).classList.remove('hidden');
   if (n === 2) renderGeminiPrompt();
-  if (n === 3) renderCanvasPrompt();
-  if (n === 5) renderReflectPreview();
-  if (n === 6) renderDone();
+  if (n === 3) { renderWorksheet(); setTimeout(() => jumpToFirstUnanswered(false), 350); }
+  if (n === 4) renderCanvasPrompt();
+  if (n === 6) renderReflectPreview();
+  if (n === 7) renderDone();
   renderPassport();
   renderStepper();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (n !== 3) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* ===================== 存檔 ===================== */
-async function saveDraft() {
+let saving = false, saveAgain = false;
+async function saveDraft(silent) {
   if (!currentStudent) return;
+  backupLocal();
+  if (saving) { saveAgain = true; return; }
+  saving = true;
+  setSaveStatus('⏳ 存檔中…', '');
   try {
     const res = await callGAS_POST({ action: 'saveProgress', account: currentStudent.account, step: currentStudent.step, xp: currentStudent.xp, fields: collectCurrentFields() });
-    if (!res.ok) { showToast(res.error || '暫存失敗', 'error'); return; }
+    if (!res.ok) { setSaveStatus('⚠️ 存檔失敗', 'tag-red'); if (!silent) showToast(res.error || '存檔失敗', 'error'); return; }
     currentStudent = res.student;
-    showToast('💾 已暫存', 'success');
-  } catch (e) { showToast('⚠️ 暫存失敗，請稍後再試', 'error'); }
+    setSaveStatus('☁️ 已存檔 ' + new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), 'tag-green');
+    if (!silent) showToast('💾 已存檔', 'success');
+  } catch (e) {
+    setSaveStatus('⚠️ 網路不穩，已先存在這台電腦', 'tag-red');
+    if (!silent) showToast('⚠️ 存檔失敗，內容已先暫存在這台電腦', 'error');
+  } finally {
+    saving = false;
+    if (saveAgain) { saveAgain = false; saveDraft(true); }
+  }
 }
 
 async function saveStepAndGo(nextStep) {
@@ -980,8 +1063,8 @@ function renderChips(boxId, list) {
   ).join('');
 }
 function copyChip(boxId, i) {
-  const text = (boxId === 'chips2' ? PROMPT_CHIPS_2 : PROMPT_CHIPS_3)[i];
-  const ok = () => showToast('📋 已複製建議詞，貼到 Gemini 吧！', 'success');
+  const text = ({ chips2: PROMPT_CHIPS_2, chips3: PROMPT_CHIPS_3, chipsEdu: PROMPT_CHIPS_EDU })[boxId][i];
+  const ok = () => showToast('📋 已複製，貼給 e度／Gemini 吧！', 'success');
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok));
   else fallbackCopy(text, ok);
 }
@@ -1082,40 +1165,355 @@ function finishStage2() {
   saveStepAndGo(3);
 }
 
-/* ===================== 第三關 ===================== */
+/* ===================== 第三關：戰略學習單 =====================
+   題目集中定義在 WORKSHEET，日後改題目只改這裡。
+   type：mc 單選｜judge 標籤判斷｜multi 複選｜text 簡答｜blanks 多格填空｜scene 分鏡（三欄）
+   ans：客觀題答案（索引；multi 為索引陣列）；min：簡答最少字數 */
+const WORKSHEET = [
+  { sec: '第一關｜文本解碼：看穿大霧與鼓聲的虛實', page: '學習單 P2～P3',
+    intro: '<b>情報一：天候與視線限制</b><br>教材依據：「這時候大霧瀰漫，江上連面對面都看不清。」<br><b>情報二：敵軍的心理戰術</b><br>教材依據：「曹操下令說：『江上霧很大，敵人忽然來攻，我們看不清虛實，不要輕易出動。只叫弓弩手朝他們射箭。』」<br>💡 軍師密令：引用課文原句時，一律標示「<b>教材依據</b>」；自己推想的戰術，標示「<b>依教材推演</b>」。',
+    items: [
+      { id: 'a1', type: 'mc', q: '諸葛亮選擇在「五更時分」進攻曹營，最主要的環境優勢是什麼？', opts: ['曹軍士兵都在睡覺', '長江江面大霧瀰漫，能見度極低', '江水逆流，船速最快'], ans: 1, exp: '大霧讓曹軍看不清虛實，是借箭成功的關鍵。' },
+      { id: 'a2', type: 'mc', q: '曹操下令「旱寨水寨弓弩手亂射」而「不出動戰船」，核心原因是？', opts: ['曹操生性多疑，害怕大霧中有埋伏', '曹軍缺乏戰船', '箭矢太多需要消耗'], ans: 0, exp: '孔明正是算準曹操「怕中埋伏、生性多疑」的心理弱點。' },
+      { id: 'a3', type: 'blanks', q: '【主公實戰練兵筆記】請翻閱課文填空：', parts: ['教材依據：曹操下令派旱寨和水寨的弓弩手（　　　）', '依教材推演：如果曹操當時改用（　　　）', '敵軍的草船可能就會（　　　）'], min: 2 },
+      { id: 'a4', type: 'judge', q: '標籤分類：「曹軍在水戰中原本就不佔優勢，且北方士兵多不習水性，因此不敢在濃霧中輕易駕船出迎。」', opts: ['(甲) 教材依據', '(乙) 依教材推演'], ans: 1, exp: '課文沒有直接這樣寫，是根據課文推想出來的。' },
+      { id: 'a5', type: 'judge', q: '標籤分類：「天還沒亮，船已經靠近曹軍水寨。諸葛亮下令把船頭朝西，船尾朝東，一字擺開。」', opts: ['(甲) 教材依據', '(乙) 依教材推演'], ans: 0, exp: '這是課文原句，屬於教材依據。' }
+    ] },
+  { sec: '第二關｜策略推演：三大退敵計策大 PK', page: '學習單 P4～P5',
+    intro: '<b>計策 A【火燒草船計】</b>弓弩手改射浸油帶火的箭直攻草船；優點：稻草易著火；風險：濃霧中看不清距離，火光可能引燃自家水寨。<br><b>計策 B【水鬼探查計】</b>派熟悉水性的水軍潛入江底鑿穿船底；優點：神不知鬼不覺；風險：北方士兵多不習水性，江水冰冷湍急。<br><b>計策 C【按兵不動計】</b>水寨緊閉、全軍不出，岸上敲鑼鳴鼓虛張聲勢；優點：一支箭都不射出；風險：敵軍若真有精兵強行登陸，可能失去先機。',
+    items: [
+      { id: 'b1', type: 'judge', q: '策略風險快問快答：這項計策最大的弱點在於「北方士兵水性不佳、江水冰冷」，難以大規模執行。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 1 },
+      { id: 'b2', type: 'judge', q: '這項計策能徹底確保「一支箭都不會被借走」，但必須承擔敵軍可能真突襲的風險。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 2 },
+      { id: 'b3', type: 'judge', q: '這項計策利用了稻草易燃的物理特性，但必須提防風向與距離掌握不良的危險。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 0 },
+      { id: 'b4', type: 'text', q: '【主公軍事推演筆記】我選擇想嘗試的計策是：【　　　】計', ph: '火燒草船', min: 2, short: true },
+      { id: 'b5', type: 'text', q: '軍師指出的潛在漏洞：依教材推演，如果執行這項計策，孔明可能會（　　　）', ph: '解開船纜，讓著火的草船順風撞向曹營水寨', min: 8 },
+      { id: 'b6', type: 'text', q: '主公最終補強方案：為了防範上述漏洞，我軍決定增加這項措施（　　　）', ph: '在水寨邊緣架設長竿拒馬和防火水網，並準備滅火水桶', min: 8 },
+      { id: 'b7', type: 'judge', q: '戰略漏洞偵錯：曹軍若使用「按兵不動計」，岸上士兵完全保持安靜、熄滅火把，孔明反而可能摸不清虛實而不敢久留。', opts: ['○ 合理', '✕ 不合理'], ans: 0, exp: '完全沒有動靜，孔明猜不透曹營在做什麼，反而不敢久留。' },
+      { id: 'b8', type: 'judge', q: '戰略漏洞偵錯：曹軍若派出「水鬼」進攻，完全不需考量北方士兵不習水性的問題，直接跳入江中即可順利破敵。', opts: ['○ 合理', '✕ 不合理'], ans: 1, exp: '北方士兵多不習水性，這正是水鬼計最大的風險。' }
+    ] },
+  { sec: '第三關｜導演分鏡：Canvas 四幕動畫腳本', page: '學習單 P6～P7',
+    intro: '你在第二關寫的<b>退敵策略名稱與說明</b>，就是這份分鏡的主角！出場角色：曹操、曹營軍師（e度）、諸葛亮（孔明）、曹軍士兵、江東軍士。<br>🎨 導演小撇步：用不同透明度的白霧做出景深；第一幕孔明「自信微笑」、第四幕「驚訝苦笑」形成對比；前三幕灰藍色調，第四幕天亮轉為明亮金色。',
+    items: [
+      { id: 'c1', type: 'text', q: '動畫標題（會自動帶到第四關的網站標題）', ph: '如果我是曹操：鐵網鎖江火箭計', min: 4, short: true },
+      { id: 'c2', type: 'scene', q: '第一幕：大霧突襲（江面擂鼓）', example: ['長江江面，濃重白霧籠罩，江水波濤起伏，遠方隱約可見二十條船影。', '孔明在船頭悠閒搖羽扇，微笑神態自若；魯肅神情慌張、雙手緊抓船舷。', '音效：咚咚咚！震撼鼓聲與吶喊聲。魯肅：「曹軍若萬箭齊發，該如何是好？」孔明：「子敬休慌，只管飲酒取樂。」'], canApply: true },
+      { id: 'c3', type: 'scene', q: '第二幕：帳內獻策（君臣定計）', example: ['曹營水寨帥帳內，軍帳外濃霧瀰漫，營火跳動，案頭擺放江防水圖。', '曹操手按配劍、眉頭緊皺；e度軍師手持推演卷軸，眼神沉穩機智上前進言。', '音效：急促腳步聲與低沉戰鼓。曹操：「敵軍擂鼓吶喊，莫非有詐？」軍師：「主公莫慌，臣有一計，教孔明無箭可借！」'], canApply: true },
+      { id: 'c4', type: 'scene', q: '第三幕：妙計退敵（破除草船）——請依「你的策略」設計', example: ['曹軍水寨前線，岸上架起防禦工事，江面霧氣中草船逐漸逼近。', '曹操冷靜揮動令旗，士兵依新計策行動；孔明在船頭表情微變，羽扇停在半空中。', '音效：呼呼風聲、整齊號令聲。曹操：「傳令全軍，按計行事！」旁白：草船上一支箭也沒收到！'] },
+      { id: 'c5', type: 'scene', q: '第四幕：結局反轉（孔明嘆服）——請依「你的策略」設計', example: ['天色微明，長江大霧漸漸散去，二十條草船空空如也，江面恢復平靜。', '孔明望著空無一箭的草人無奈苦笑搖頭；曹操與 e度軍師在城樓上相視而笑，士兵歡呼。', '音效：大浪拍岸聲、勝利歡呼聲。孔明：「曹營竟有如此高人！」曹操：「有軍師在，江東何足為懼！」'] },
+      { id: 'c6', type: 'mc', q: '導演鏡頭小測驗：在第一幕規劃畫面時，哪一項是最關鍵、必須呈現的課文細節？', opts: ['萬里無雲、艷陽高照的天空', '長江「大霧瀰漫」的江面與二十條一字擺開的草船「擂鼓吶喊」', '孔明帶著大軍親自登上陸地與曹軍肉搏'], ans: 1 },
+      { id: 'c7', type: 'multi', q: '分鏡對比分析：下面哪些說法是正確的？（可複選）', opts: ['原著中孔明滿載十萬支箭順風回營；新分鏡中孔明草船空手而歸，借箭計畫失敗', '原著中曹操事後懊悔不已；新分鏡中曹操與軍師成功識破敵計，軍心大振', '兩者完全一模一樣，沒有任何情節更動與反轉'], ans: [0, 1] }
+    ] },
+  { sec: '終局驗收｜戰略大會考', page: '學習單 P8',
+    items: [
+      { id: 'd1', type: 'text', q: '【因果證據題】根據課文〈草船借箭〉，曹操下令「旱寨水寨弓弩手亂射」的根本原因是什麼？這體現了他怎樣的性格？', ph: '因為……，這表示曹操……', min: 15 },
+      { id: 'd2', type: 'text', q: '【策略推演題】若曹營採用「火燒草船計」，軍師指出孔明可能將著火草船撞向水寨。請問你會採取什麼具體措施來防範這個危機？', ph: '我會……', min: 15 },
+      { id: 'd3', type: 'mc', q: '【導演分鏡鑑賞題】在四幕分鏡中，為什麼「第一幕的大霧瀰漫」與「第四幕的天色微明大霧散去」在畫面上很重要？', opts: ['純粹為了好看，與劇情無關', '大霧是孔明借箭的掩護，霧散則象徵真相大白與戰局分曉', '代表曹操與孔明約定好的決鬥時間到了'], ans: 1 }
+    ] }
+];
+const SCENE_LABELS = ['🏞️ 畫面場景與背景', '🎭 角色動作與表情', '🔊 關鍵對話／旁白與音效'];
+const SCENE_MIN = 6;
+let wsAnswers = {};
+let wsRendered = false;
+
+function wsItems() { return WORKSHEET.reduce((a, s) => a.concat(s.items), []); }
+function parseWs(json) { try { const o = JSON.parse(json || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
+
+function itemDone(it) {
+  const v = wsAnswers[it.id];
+  if (it.type === 'mc' || it.type === 'judge') return v === it.ans;
+  if (it.type === 'multi') return Array.isArray(v) && v.slice().sort().join() === it.ans.slice().sort().join();
+  if (it.type === 'text') return countChars(v) >= it.min;
+  if (it.type === 'blanks') return Array.isArray(v) && it.parts.every((_, i) => countChars(v[i]) >= it.min);
+  if (it.type === 'scene') return Array.isArray(v) && SCENE_LABELS.every((_, i) => countChars(v[i]) >= SCENE_MIN);
+  return false;
+}
+function itemTouched(it) {
+  const v = wsAnswers[it.id];
+  if (v === undefined || v === null) return false;
+  if (Array.isArray(v)) return v.some(x => x !== '' && x !== undefined && x !== null);
+  return v !== '';
+}
+function wsComplete() { return wsItems().every(itemDone); }
+
+function renderWorksheet() {
+  if (wsRendered) { renderWsStrategy(); updateWsProgress(); return; }
+  let n = 0;
+  $('wsBox').innerHTML = WORKSHEET.map((s, si) =>
+    '<div class="ws-sec"><div class="ws-sec-title">' + escapeHtml(s.sec) + ' <span class="tag">' + escapeHtml(s.page) + '</span></div>' +
+    (s.intro ? '<div class="scene small mt-1">' + s.intro + '</div>' : '') +
+    (si === 2 ? '<div class="example-box small mt-2" id="wsStrategyBox"></div>' : '') +
+    s.items.map(it => { n++; return wsItemHtml(it, n); }).join('') + '</div>'
+  ).join('');
+  wsRendered = true;
+  attachVoiceAll();
+  renderWsStrategy();
+  wsItems().forEach(it => { if (wsAnswers[it.id] !== undefined) refreshItem(it); });
+  updateWsProgress();
+}
+
+function renderWsStrategy() {
+  const b = $('wsStrategyBox');
+  if (!b) return;
+  const sn = $('strategyName').value.trim(), st = $('strategy').value.trim();
+  b.innerHTML = '🛡️ <b>我的退敵策略：' + escapeHtml(sn || '（尚未填寫）') + '</b><br>' + escapeHtml(st || '請先回第二關填寫策略說明') +
+    ' <button class="link-btn" onclick="goStage(2)">✏️ 修改</button>';
+}
+
+function wsItemHtml(it, n) {
+  const id = it.id, v = wsAnswers[id];
+  let body = '';
+  if (it.type === 'mc' || it.type === 'judge') {
+    body = '<div class="' + (it.type === 'judge' ? 'judge-row' : '') + '">' + it.opts.map((o, i) =>
+      '<label class="opt"><input type="radio" name="ws_' + id + '" value="' + i + '"' + (v === i ? ' checked' : '') + ' onchange="wsPick(\'' + id + '\',' + i + ')"> ' + escapeHtml(o) + '</label>').join('') + '</div>';
+  } else if (it.type === 'multi') {
+    const arr = Array.isArray(v) ? v : [];
+    body = it.opts.map((o, i) =>
+      '<label class="opt"><input type="checkbox" name="ws_' + id + '" value="' + i + '"' + (arr.indexOf(i) >= 0 ? ' checked' : '') + ' onchange="wsMulti(\'' + id + '\')"> ' + escapeHtml(o) + '</label>').join('');
+  } else if (it.type === 'text') {
+    const tag = it.short ? 'input' : 'textarea';
+    body = it.short
+      ? '<input class="input" data-voice="1" id="wsin_' + id + '" placeholder="' + escapeHtml(it.ph || '') + '" value="' + escapeHtml(v || '') + '" oninput="wsText(\'' + id + '\')">'
+      : '<textarea class="textarea ws-ta" data-voice="1" id="wsin_' + id + '" placeholder="' + escapeHtml(it.ph || '') + '" oninput="wsText(\'' + id + '\')">' + escapeHtml(v || '') + '</textarea>';
+    body += '<div class="counter" id="wscnt_' + id + '"></div>';
+  } else if (it.type === 'blanks') {
+    const arr = Array.isArray(v) ? v : [];
+    body = it.parts.map((p, i) => '<label class="label small mt-2" for="wsin_' + id + '_' + i + '">' + escapeHtml(p) + '</label>' +
+      '<input class="input" data-voice="1" id="wsin_' + id + '_' + i + '" value="' + escapeHtml(arr[i] || '') + '" oninput="wsParts(\'' + id + '\',' + it.parts.length + ')">').join('');
+  } else if (it.type === 'scene') {
+    const arr = Array.isArray(v) ? v : [];
+    body = SCENE_LABELS.map((l, i) => '<label class="label small mt-2" for="wsin_' + id + '_' + i + '">' + l + '</label>' +
+      '<textarea class="textarea ws-ta" style="min-height:76px" data-voice="1" id="wsin_' + id + '_' + i + '" placeholder="' + escapeHtml(it.example[i]) + '" oninput="wsParts(\'' + id + '\',3)">' + escapeHtml(arr[i] || '') + '</textarea>').join('') +
+      '<details class="mt-2"><summary class="small muted" style="cursor:pointer">📖 看學習單範例</summary><div class="example-box small mt-1">' + it.example.map((e, i) => '<b>' + SCENE_LABELS[i] + '：</b>' + escapeHtml(e)).join('<br>') + '</div></details>' +
+      (it.canApply ? '<button class="btn btn-ghost btn-sm mt-2" onclick="wsApplyExample(\'' + id + '\')">✨ 套用範例（可再修改）</button>' : '');
+  }
+  return '<details class="acc ws-item" id="wsacc_' + id + '" data-id="' + id + '"><summary><span class="ws-mark" id="wsmark_' + id + '">⬜</span> ' + n + '. ' + escapeHtml(it.q) + '</summary>' +
+    '<div class="acc-body">' + body + '<div class="feedback hidden" id="wsfb_' + id + '"></div></div></details>';
+}
+
+function findItem(id) { return wsItems().find(x => x.id === id); }
+
+function refreshItem(it) {
+  const done = itemDone(it), touched = itemTouched(it);
+  const mark = $('wsmark_' + it.id), acc = $('wsacc_' + it.id), fb = $('wsfb_' + it.id);
+  if (!mark) return;
+  mark.textContent = done ? '✅' : (touched ? '✏️' : '⬜');
+  acc.classList.toggle('ok', done);
+  const objective = ['mc', 'judge', 'multi'].indexOf(it.type) >= 0;
+  acc.classList.toggle('ng', objective && touched && !done);
+  if (objective && touched) {
+    fb.classList.remove('hidden');
+    fb.className = 'feedback ' + (done ? 'ok' : 'ng');
+    fb.textContent = done ? '✅ 答對了！' + (it.exp || '') : '❌ 再想想看，回去翻翻課文或學習單！';
+  } else if (fb) fb.classList.add('hidden');
+  if (it.type === 'text') {
+    const c = $('wscnt_' + it.id), n = countChars(wsAnswers[it.id]);
+    c.textContent = n + ' / 至少 ' + it.min + ' 字' + (n >= it.min ? ' ✅' : '');
+    c.classList.toggle('ok', n >= it.min);
+  }
+}
+
+function updateWsProgress() {
+  const all = wsItems(), done = all.filter(itemDone).length;
+  $('wsProgressText').textContent = done + ' / ' + all.length + ' 題完成';
+  $('wsProgressFill').style.width = Math.round(done / all.length * 100) + '%';
+}
+
+function wsChanged(id) {
+  const it = findItem(id);
+  refreshItem(it);
+  updateWsProgress();
+  if (id === 'c1' && wsAnswers.c1) $('canvasTitle').value = wsAnswers.c1;
+  scheduleAutosave();
+}
+function wsPick(id, i) { wsAnswers[id] = i; wsChanged(id); }
+function wsMulti(id) {
+  wsAnswers[id] = [...document.querySelectorAll('input[name="ws_' + id + '"]:checked')].map(x => Number(x.value));
+  wsChanged(id);
+}
+function wsText(id) { wsAnswers[id] = $('wsin_' + id).value; wsChanged(id); }
+function wsParts(id, n) {
+  const arr = [];
+  for (let i = 0; i < n; i++) arr.push($('wsin_' + id + '_' + i).value);
+  wsAnswers[id] = arr;
+  wsChanged(id);
+}
+function wsApplyExample(id) {
+  const it = findItem(id);
+  it.example.forEach((e, i) => { const el = $('wsin_' + id + '_' + i); if (!el.value.trim()) el.value = e; });
+  wsParts(id, 3);
+  showToast('已套用範例，可以再改成自己的想法！', 'success');
+}
+
+function jumpToFirstUnanswered(manual) {
+  if (viewStep !== 3) return;
+  const all = wsItems();
+  const idx = all.findIndex(it => !itemDone(it));
+  document.querySelectorAll('.ws-item').forEach(d => d.open = false);
+  if (idx < 0) {
+    if (manual) showToast('🎉 學習單全部完成了！', 'success');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const acc = $('wsacc_' + all[idx].id);
+  acc.open = true;
+  acc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (idx > 0) showToast('📍 從第 ' + (idx + 1) + ' 題繼續作答', '');
+}
+
+function finishStage3() {
+  const all = wsItems(), left = all.filter(it => !itemDone(it));
+  if (left.length) {
+    showToast('還有 ' + left.length + ' 題沒完成（或沒答對）喔！', 'error');
+    jumpToFirstUnanswered(true);
+    return;
+  }
+  if (wsAnswers.c1 && !$('canvasTitle').value.trim()) $('canvasTitle').value = wsAnswers.c1;
+  saveStepAndGo(4);
+}
+
+/* ===================== 自動存檔 / 本機備份 ===================== */
+let autosaveTimer = null;
+function scheduleAutosave() {
+  if (!currentStudent) return;
+  backupLocal();
+  setSaveStatus('✏️ 編輯中…', '');
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(() => saveDraft(true), 2500);
+}
+function setSaveStatus(text, cls) {
+  const t = $('wsSaveTag'), p = $('saveStatus');
+  [t, p].forEach(el => { if (el) { el.textContent = text; el.className = 'tag ' + (cls || ''); } });
+}
+function draftKey() { return currentStudent ? 'cc_draft_' + currentStudent.account : ''; }
+function backupLocal() {
+  if (!currentStudent) return;
+  const f = { strategyName: $('strategyName').value, strategy: $('strategy').value, canvasTitle: $('canvasTitle').value, canvasUrl: $('canvasUrl').value, ws: wsAnswers, t: Date.now() };
+  REFLECT_QS.forEach(r => { const el = $('in_' + r.key); if (el) f[r.key] = el.value; });
+  lsSet(draftKey(), JSON.stringify(f));
+}
+function mergeLocalDraft() {
+  let d = null;
+  try { d = JSON.parse(lsGet(draftKey()) || 'null'); } catch (e) {}
+  if (!d) return;
+  let restored = 0;
+  ['strategyName', 'strategy', 'canvasTitle'].forEach(k => {
+    if (d[k] && countChars(d[k]) > countChars($(k).value)) { $(k).value = d[k]; restored++; }
+  });
+  REFLECT_QS.forEach(r => { if (d[r.key] && countChars(d[r.key]) > countChars(currentStudent[r.key])) { currentStudent[r.key] = d[r.key]; restored++; } });
+  Object.keys(d.ws || {}).forEach(k => {
+    const a = d.ws[k], b = wsAnswers[k];
+    const len = x => Array.isArray(x) ? x.map(y => String(y)).join('').length : String(x === undefined ? '' : x).length;
+    if (b === undefined || len(a) > len(b)) { wsAnswers[k] = a; restored++; }
+  });
+  if (restored) { showToast('💡 已找回這台電腦上還沒上傳的內容', 'success'); setTimeout(() => saveDraft(true), 800); }
+}
+document.addEventListener('input', e => {
+  if (!currentStudent) return;
+  if (e.target.closest && e.target.closest('#stage-2, #stage-4, #stage-5, #sheet')) scheduleAutosave();
+});
+window.addEventListener('pagehide', () => {
+  if (!currentStudent || !gasReady()) return;
+  backupLocal();
+  try {
+    const body = JSON.stringify({ action: 'saveProgress', account: currentStudent.account, step: currentStudent.step, xp: currentStudent.xp, fields: collectCurrentFields() });
+    navigator.sendBeacon(DEFAULT_GAS_URL, new Blob([body], { type: 'text/plain' }));
+  } catch (e) {}
+});
+
+/* ===================== 語音輸入（Web Speech API） ===================== */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recTarget = null, recBtn = null, recBase = '';
+function attachVoiceAll() {
+  document.querySelectorAll('[data-voice]').forEach(el => {
+    if (el.dataset.voiceOn) return;
+    el.dataset.voiceOn = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'voice-wrap';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mic-btn';
+    b.title = '按一下用說的輸入，再按一下停止';
+    b.setAttribute('aria-label', '語音輸入');
+    b.textContent = '🎤';
+    b.onclick = () => toggleVoice(el, b);
+    wrap.appendChild(b);
+  });
+}
+function toggleVoice(el, btn) {
+  if (!SpeechRec) { showToast('這個瀏覽器不支援語音輸入，請改用 Chrome', 'error'); return; }
+  if (rec && recTarget === el) { stopVoice(); return; }
+  stopVoice();
+  rec = new SpeechRec();
+  rec.lang = 'zh-TW';
+  rec.interimResults = true;
+  rec.continuous = true;
+  recTarget = el; recBtn = btn; recBase = el.value;
+  btn.classList.add('on'); btn.textContent = '⏹️';
+  rec.onresult = ev => {
+    let fin = '', tmp = '';
+    for (let i = 0; i < ev.results.length; i++) {
+      const t = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) fin += t; else tmp += t;
+    }
+    el.value = recBase + fin + tmp;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  rec.onerror = ev => {
+    if (ev.error === 'not-allowed') showToast('請允許瀏覽器使用麥克風', 'error');
+    else if (ev.error !== 'no-speech' && ev.error !== 'aborted') showToast('語音辨識出錯：' + ev.error, 'error');
+  };
+  rec.onend = () => { if (recBtn) { recBtn.classList.remove('on'); recBtn.textContent = '🎤'; } rec = null; recTarget = null; recBtn = null; };
+  try { rec.start(); showToast('🎤 請開始說話，說完再按 ⏹️', ''); } catch (e) { stopVoice(); }
+}
+function stopVoice() {
+  if (rec) { try { rec.stop(); } catch (e) {} }
+  if (recBtn) { recBtn.classList.remove('on'); recBtn.textContent = '🎤'; }
+}
+
+/* ===================== 第四關 ===================== */
 function renderCanvasPrompt() {
   const name = currentStudent ? currentStudent.name : '';
   const sn = $('strategyName').value.trim() || '（我的策略名稱）';
   const st = $('strategy').value.trim() || '（我的策略說明）';
+  const title = (wsAnswers.c1 || '').trim() || '如果我是曹操：大霧江面退敵記';
+  const sceneNames = ['第一幕：大霧突襲（江面擂鼓）', '第二幕：帳內獻策（君臣定計）', '第三幕：妙計退敵（破除草船）', '第四幕：結局反轉（孔明嘆服）'];
+  const scenes = ['c2', 'c3', 'c4', 'c5'].map((k, i) => {
+    const v = Array.isArray(wsAnswers[k]) ? wsAnswers[k] : [];
+    return sceneNames[i] + '\n   畫面：' + (v[0] || '（自行設計）') + '\n   角色：' + (v[1] || '（自行設計）') + '\n   對話音效：' + (v[2] || '（自行設計）');
+  }).join('\n');
   $('canvasPrompt').textContent =
-`請用 Canvas 幫我做一個「單一網頁」的動畫網站，主題是「三國演義：草船借箭——如果我是曹操」。
+`請用 Canvas 幫我做一個「單一網頁」的四幕動畫網站，主題是「三國演義：草船借箭——如果我是曹操」。
 我是國小學生，網頁上的文字請用小學生看得懂的話。
 
-【網站內容】
-1. 開場標題：如果我是曹操：大霧江面退敵記（作者：${name}）
-2. 第一幕「原本的故事」動畫：
-   江面起大霧，孔明的草船（船上綁滿稻草人）一邊擂鼓一邊靠近曹營；
-   曹軍怕有埋伏，只敢一直放箭，箭都插在稻草人上，孔明借到十萬支箭。
-3. 第二幕「我的退敵策略：${sn}」動畫：
-   曹操這樣做：${st}
-   動畫要讓人看出：曹軍成功退敵，而且孔明沒有借到箭。
-4. 比較區：用表格比較「原本的做法」和「我的策略」的結果。
-5. 按鈕：「播放第一幕」、「播放第二幕」、「重新播放」。
+【網站標題】${title}（作者：${name}）
+【出場角色】曹操、曹營軍師（e度）、諸葛亮（孔明）、曹軍士兵、江東軍士
+【我的退敵策略：${sn}】
+${st}
+
+【四幕分鏡腳本】
+${scenes}
+
+【網站還要有】
+1. 按鈕：「播放第一幕」～「播放第四幕」、「全部播放」、「重新播放」。
+2. 畫面上有「孔明借到的箭」計數器：原著會一直增加，我的新結局要停在 0。
+3. 最後一區用表格比較「原本的故事」和「我的新結局」。
 
 【動畫要求】
-- HTML、CSS、JavaScript 全部寫在同一個檔案，不要使用外部圖片，用 emoji 或 CSS 畫出船、霧、稻草人、箭。
-- 霧要有飄動的效果，箭要有飛行的效果。
-- 每一幕下方有旁白文字，一句一句出現。
+- HTML、CSS、JavaScript 全部寫在同一個檔案，不要使用外部圖片，用 emoji 或 CSS 畫出船、霧、稻草人、箭、人物。
+- 用不同透明度的白色圖層做出「江上大霧」的景深，霧要會飄動，第四幕霧慢慢散去。
+- 前三幕用灰藍色調營造緊張感，第四幕天亮轉為明亮金色。
+- 每一幕下方有對話與旁白文字，一句一句出現。
 - 手機和電腦都能正常觀看，按鈕要大、好按。`;
 }
-function finishStage3() {
+function finishStage4() {
   const all = [...document.querySelectorAll('.chk')].every(c => c.checked);
   if (!all) { showToast('驗收清單還沒全部打勾喔！', 'error'); return; }
   if (!$('canvasTitle').value.trim()) { showToast('請填寫你的動畫網站標題', 'error'); $('canvasTitle').focus(); return; }
-  saveStepAndGo(4);
+  saveStepAndGo(5);
 }
 
-/* ===================== 第四關 ===================== */
+/* ===================== 第五關 ===================== */
 function validateUrl() {
   const u = $('canvasUrl').value.trim();
   const e = $('urlErr');
@@ -1136,9 +1534,9 @@ function validateUrl() {
   return u;
 }
 function testUrl() { const u = validateUrl(); if (u) window.open(u, '_blank', 'noopener'); }
-function finishStage4() { if (validateUrl()) saveStepAndGo(5); }
+function finishStage5() { if (validateUrl()) saveStepAndGo(6); }
 
-/* ===================== 第五關 ===================== */
+/* ===================== 第六關 ===================== */
 function renderReflectPreview() {
   if (!currentStudent) return;
   $('reflectPreview').innerHTML = REFLECT_QS.map((r, i) => {
@@ -1154,10 +1552,11 @@ function renderReflectForm() {
   if ($('in_reflect1')) return; // 已建立就保留輸入內容
   $('reflectForm').innerHTML = REFLECT_QS.map((r, i) =>
     '<div><label class="label" for="in_' + r.key + '">' + (i + 1) + '. ' + escapeHtml(r.q) + '</label>' +
-    '<textarea class="textarea" id="in_' + r.key + '" placeholder="' + escapeHtml(r.ph) + '" oninput="updateCounter(\'in_' + r.key + '\',\'cnt_' + r.key + '\',config.minReflectChars)">' +
+    '<textarea class="textarea" data-voice="1" id="in_' + r.key + '" placeholder=""' + escapeHtml(r.ph) + '" oninput="updateCounter(\'in_' + r.key + '\',\'cnt_' + r.key + '\',config.minReflectChars)">' +
     escapeHtml(currentStudent[r.key] || '') + '</textarea><div class="counter" id="cnt_' + r.key + '"></div></div>'
   ).join('');
   REFLECT_QS.forEach(r => updateCounter('in_' + r.key, 'cnt_' + r.key, config.minReflectChars));
+  attachVoiceAll();
 }
 async function submitReflections() {
   for (const r of REFLECT_QS) {
@@ -1277,7 +1676,26 @@ function stepDone(s) { return Math.min(s.step - 1, TOTAL_STEPS); }
 function fieldHtml(f, v, clamp) {
   if (!v) return '<span class="muted">—</span>';
   if (f.url) { const u = safeUrl(v); return u ? '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">開啟作品 ↗</a>' : escapeHtml(v); }
+  if (f.ws) return wsSummaryHtml(v, !clamp);
   return '<div class="pre ' + (clamp || '') + '">' + escapeHtml(v) + '</div>';
+}
+
+function wsStats(json) {
+  const saved = wsAnswers;
+  wsAnswers = parseWs(json);
+  const all = wsItems(), done = all.filter(itemDone).length, ans = wsAnswers;
+  wsAnswers = saved;
+  return { done: done, total: all.length, ans: ans };
+}
+function wsSummaryHtml(json, full) {
+  const st = wsStats(json), a = st.ans;
+  const t = x => escapeHtml(Array.isArray(x) ? x.filter(Boolean).join('／') : (x || '—'));
+  let html = '<div><span class="tag ' + (st.done === st.total ? 'tag-green' : '') + '">完成 ' + st.done + ' / ' + st.total + ' 題</span></div>';
+  const rows = full
+    ? [['練兵筆記', a.a3], ['選擇計策', a.b4], ['孔明反擊', a.b5], ['補強方案', a.b6], ['動畫標題', a.c1], ['第一幕', a.c2], ['第二幕', a.c3], ['第三幕', a.c4], ['第四幕', a.c5], ['因果證據題', a.d1], ['策略推演題', a.d2]]
+    : [['選擇計策', a.b4], ['補強方案', a.b6], ['因果證據題', a.d1]];
+  html += rows.map(r => '<div class="small mt-1"><b>' + r[0] + '：</b><span class="pre">' + t(r[1]) + '</span></div>').join('');
+  return html;
 }
 
 function renderStats(list) {
@@ -1311,14 +1729,15 @@ function kebabHtml(s) {
 
 function renderTable(list) {
   $('teacherBox').innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
-    '<th>學員</th><th>進度</th><th>XP</th><th>測驗</th><th>退敵策略</th><th>Canvas</th><th>更新時間</th><th></th></tr></thead><tbody>' +
+    '<th>學員</th><th>進度</th><th>XP</th><th>測驗</th><th>退敵策略</th><th>學習單</th><th>Canvas</th><th>更新時間</th><th></th></tr></thead><tbody>' +
     list.map(s =>
       '<tr><td><b>' + escapeHtml(s.name) + '</b><div class="small muted">' + escapeHtml(s.account) + '</div></td>' +
       '<td style="min-width:120px">' + progressHtml(s) + '</td>' +
       '<td>' + (s.xp || 0) + '</td>' +
       '<td>' + s.quizScore + ' 分<div class="small muted">' + s.quizAttempts + ' 次</div></td>' +
       '<td style="max-width:240px"><b>' + escapeHtml(s.strategyName) + '</b><div class="small muted clamp-2">' + escapeHtml(s.strategy) + '</div></td>' +
-      '<td>' + fieldHtml(ANSWER_FIELDS[3], s.canvasUrl) + '</td>' +
+      '<td>' + (function () { const w = wsStats(s.worksheet); return '<span class="tag ' + (w.done === w.total ? 'tag-green' : '') + '">' + w.done + '/' + w.total + '</span>'; })() + '</td>' +
+      '<td>' + fieldHtml({ url: true }, s.canvasUrl) + '</td>' +
       '<td class="small">' + escapeHtml(s.updatedAt) + '</td>' +
       '<td>' + kebabHtml(s) + '</td></tr>'
     ).join('') + '</tbody></table></div>';
@@ -1403,6 +1822,8 @@ async function doReset(account) {
   renderVersion();
   renderChips('chips2', PROMPT_CHIPS_2);
   renderChips('chips3', PROMPT_CHIPS_3);
+  renderChips('chipsEdu', PROMPT_CHIPS_EDU);
+  attachVoiceAll();
   document.querySelectorAll('.exampleLink').forEach(a => a.href = EXAMPLE_SITE_URL);
   applyConfig();
   loadConfig();
