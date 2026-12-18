@@ -640,8 +640,9 @@ img{max-width:100%}
 const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzKsaZN7F2aKXBCcb1MRDDL4vKRW6y0PQn6w0fa-LFpVvfUcC1pab_mVpqTKAKc0H-W/exec';
 // 範例網站：預設為同資料夾的 example.html；若老師在 Canvas 做好示範並「建立公開連結」，可改貼 https://g.co/gemini/share/… 網址
 const EXAMPLE_SITE_URL = 'example.html';
-const APP_VERSION = 'v1.2';
+const APP_VERSION = 'v1.3';
 const CHANGELOG = [
+  { version: 'v1.3', date: '2026-12-18', desc: '第三關戰略學習單精簡為 8 題（6 題填空、2 題選擇）：填空題加上提示與範例；選計策改成選擇題；孔明反擊與補強方案合併成兩格填空；因果證據題改成句型填空；第一、二幕分鏡改為預先填好的範例幕（可修改、不計題數）；配合紙本學習單同步精簡。' },
   { version: 'v1.2', date: '2026-11-30', desc: '改為六關：第二關改到因材網問專屬「曹營軍師 e度」（Gemini 為備案）；新增第三關「曹營軍師戰略學習單」（文本解碼、策略推演、四幕分鏡、戰略大會考），支援語音輸入、自動存檔與從未完成處繼續作答；影片區段改為 10:14–13:27；Canvas 提示詞自動帶入學習單的四幕分鏡。' },
   { version: 'v1.1', date: '2026-11-28', desc: '填入正式 GAS 網址；新增範例網站（example.html）與第二關範例策略；第二、三關加入可點擊複製的提示詞建議；第四關擋下 gemini.google.com/app/ 私人對話網址，提醒改用公開分享連結。' },
   { version: 'v1.0', date: '2026-11-28', desc: '初版：五關闖關（影片測驗 → Gemini 曹操退敵策 → Canvas 動畫網站 → 分享連結 → 操作心得），PTC 帳號登入、班級作品牆、教師主控台表格／清單／圖卡三檢視與重設進度。' }
@@ -1167,46 +1168,34 @@ function finishStage2() {
 
 /* ===================== 第三關：戰略學習單 =====================
    題目集中定義在 WORKSHEET，日後改題目只改這裡。
-   type：mc 單選｜judge 標籤判斷｜multi 複選｜text 簡答｜blanks 多格填空｜scene 分鏡（三欄）
+   type：mc 單選｜judge 標籤判斷｜multi 複選｜pick 選擇（不計對錯）｜text 簡答｜blanks 多格填空（hints 提示、example 範例）｜scene 分鏡（三欄）
+   optional：範例幕，預先填好、可修改、不計題數
    ans：客觀題答案（索引；multi 為索引陣列）；min：簡答最少字數 */
 const WORKSHEET = [
   { sec: '第一關｜文本解碼：看穿大霧與鼓聲的虛實', page: '學習單 P2～P3',
     intro: '<b>情報一：天候與視線限制</b><br>教材依據：「這時候大霧瀰漫，江上連面對面都看不清。」<br><b>情報二：敵軍的心理戰術</b><br>教材依據：「曹操下令說：『江上霧很大，敵人忽然來攻，我們看不清虛實，不要輕易出動。只叫弓弩手朝他們射箭。』」<br>💡 軍師密令：引用課文原句時，一律標示「<b>教材依據</b>」；自己推想的戰術，標示「<b>依教材推演</b>」。',
     items: [
       { id: 'a1', type: 'mc', q: '諸葛亮選擇在「五更時分」進攻曹營，最主要的環境優勢是什麼？', opts: ['曹軍士兵都在睡覺', '長江江面大霧瀰漫，能見度極低', '江水逆流，船速最快'], ans: 1, exp: '大霧讓曹軍看不清虛實，是借箭成功的關鍵。' },
-      { id: 'a2', type: 'mc', q: '曹操下令「旱寨水寨弓弩手亂射」而「不出動戰船」，核心原因是？', opts: ['曹操生性多疑，害怕大霧中有埋伏', '曹軍缺乏戰船', '箭矢太多需要消耗'], ans: 0, exp: '孔明正是算準曹操「怕中埋伏、生性多疑」的心理弱點。' },
-      { id: 'a3', type: 'blanks', q: '【主公實戰練兵筆記】請翻閱課文填空：', parts: ['教材依據：曹操下令派旱寨和水寨的弓弩手（　　　）', '依教材推演：如果曹操當時改用（　　　）', '敵軍的草船可能就會（　　　）'], min: 2 },
-      { id: 'a4', type: 'judge', q: '標籤分類：「曹軍在水戰中原本就不佔優勢，且北方士兵多不習水性，因此不敢在濃霧中輕易駕船出迎。」', opts: ['(甲) 教材依據', '(乙) 依教材推演'], ans: 1, exp: '課文沒有直接這樣寫，是根據課文推想出來的。' },
-      { id: 'a5', type: 'judge', q: '標籤分類：「天還沒亮，船已經靠近曹軍水寨。諸葛亮下令把船頭朝西，船尾朝東，一字擺開。」', opts: ['(甲) 教材依據', '(乙) 依教材推演'], ans: 0, exp: '這是課文原句，屬於教材依據。' }
+      { id: 'a3', type: 'blanks', q: '【主公實戰練兵筆記】請翻閱課文填空：', parts: ['教材依據：曹操下令派旱寨和水寨的弓弩手（　　　）', '依教材推演：如果曹操當時改用（　　　）', '敵軍的草船可能就會（　　　）'], hints: ['提示：翻到課文，弓弩手對著草船做了什麼？', '提示：想一個不同的辦法，例如換一種箭', '提示：換了辦法以後，草船會發生什麼事？'], min: 2 }
     ] },
   { sec: '第二關｜策略推演：三大退敵計策大 PK', page: '學習單 P4～P5',
     intro: '<b>計策 A【火燒草船計】</b>弓弩手改射浸油帶火的箭直攻草船；優點：稻草易著火；風險：濃霧中看不清距離，火光可能引燃自家水寨。<br><b>計策 B【水鬼探查計】</b>派熟悉水性的水軍潛入江底鑿穿船底；優點：神不知鬼不覺；風險：北方士兵多不習水性，江水冰冷湍急。<br><b>計策 C【按兵不動計】</b>水寨緊閉、全軍不出，岸上敲鑼鳴鼓虛張聲勢；優點：一支箭都不射出；風險：敵軍若真有精兵強行登陸，可能失去先機。',
     items: [
-      { id: 'b1', type: 'judge', q: '策略風險快問快答：這項計策最大的弱點在於「北方士兵水性不佳、江水冰冷」，難以大規模執行。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 1 },
-      { id: 'b2', type: 'judge', q: '這項計策能徹底確保「一支箭都不會被借走」，但必須承擔敵軍可能真突襲的風險。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 2 },
-      { id: 'b3', type: 'judge', q: '這項計策利用了稻草易燃的物理特性，但必須提防風向與距離掌握不良的危險。', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計'], ans: 0 },
-      { id: 'b4', type: 'text', q: '【主公軍事推演筆記】我選擇想嘗試的計策是：【　　　】計', ph: '火燒草船', min: 2, short: true },
-      { id: 'b5', type: 'text', q: '軍師指出的潛在漏洞：依教材推演，如果執行這項計策，孔明可能會（　　　）', ph: '解開船纜，讓著火的草船順風撞向曹營水寨', min: 8 },
-      { id: 'b6', type: 'text', q: '主公最終補強方案：為了防範上述漏洞，我軍決定增加這項措施（　　　）', ph: '在水寨邊緣架設長竿拒馬和防火水網，並準備滅火水桶', min: 8 },
-      { id: 'b7', type: 'judge', q: '戰略漏洞偵錯：曹軍若使用「按兵不動計」，岸上士兵完全保持安靜、熄滅火把，孔明反而可能摸不清虛實而不敢久留。', opts: ['○ 合理', '✕ 不合理'], ans: 0, exp: '完全沒有動靜，孔明猜不透曹營在做什麼，反而不敢久留。' },
-      { id: 'b8', type: 'judge', q: '戰略漏洞偵錯：曹軍若派出「水鬼」進攻，完全不需考量北方士兵不習水性的問題，直接跳入江中即可順利破敵。', opts: ['○ 合理', '✕ 不合理'], ans: 1, exp: '北方士兵多不習水性，這正是水鬼計最大的風險。' }
+      { id: 'b9', type: 'pick', q: '【主公軍事推演筆記】我選擇想嘗試的計策是：', opts: ['A 火燒草船計', 'B 水鬼探查計', 'C 按兵不動計', 'D 我自己的計策（第二關寫的）'] },
+      { id: 'b10', type: 'blanks', q: '【漏洞與補強】依教材推演，想一想孔明會怎麼反擊，再寫出你的補強方法：', parts: ['孔明可能會（　　　）', '為了防範，我軍會增加（　　　）'], hints: ['例：解開船纜，讓著火的草船順風撞向曹營水寨', '例：在水寨邊緣架設長竿拒馬和防火水網，並準備滅火水桶'], example: ['孔明可能會：解開船纜，讓著火的草船順風撞向曹營水寨。', '為了防範，我軍會增加：在水寨邊緣架設長竿拒馬和防火水網，並準備滅火水桶。'], min: 4 }
     ] },
   { sec: '第三關｜導演分鏡：Canvas 四幕動畫腳本', page: '學習單 P6～P7',
     intro: '你在第二關寫的<b>退敵策略名稱與說明</b>，就是這份分鏡的主角！出場角色：曹操、曹營軍師（e度）、諸葛亮（孔明）、曹軍士兵、江東軍士。<br>🎨 導演小撇步：用不同透明度的白霧做出景深；第一幕孔明「自信微笑」、第四幕「驚訝苦笑」形成對比；前三幕灰藍色調，第四幕天亮轉為明亮金色。',
     items: [
       { id: 'c1', type: 'text', q: '動畫標題（會自動帶到第四關的網站標題）', ph: '如果我是曹操：鐵網鎖江火箭計', min: 4, short: true },
-      { id: 'c2', type: 'scene', q: '第一幕：大霧突襲（江面擂鼓）', example: ['長江江面，濃重白霧籠罩，江水波濤起伏，遠方隱約可見二十條船影。', '孔明在船頭悠閒搖羽扇，微笑神態自若；魯肅神情慌張、雙手緊抓船舷。', '音效：咚咚咚！震撼鼓聲與吶喊聲。魯肅：「曹軍若萬箭齊發，該如何是好？」孔明：「子敬休慌，只管飲酒取樂。」'], canApply: true },
-      { id: 'c3', type: 'scene', q: '第二幕：帳內獻策（君臣定計）', example: ['曹營水寨帥帳內，軍帳外濃霧瀰漫，營火跳動，案頭擺放江防水圖。', '曹操手按配劍、眉頭緊皺；e度軍師手持推演卷軸，眼神沉穩機智上前進言。', '音效：急促腳步聲與低沉戰鼓。曹操：「敵軍擂鼓吶喊，莫非有詐？」軍師：「主公莫慌，臣有一計，教孔明無箭可借！」'], canApply: true },
+      { id: 'c2', type: 'scene', q: '第一幕：大霧突襲（江面擂鼓）', example: ['長江江面，濃重白霧籠罩，江水波濤起伏，遠方隱約可見二十條船影。', '孔明在船頭悠閒搖羽扇，微笑神態自若；魯肅神情慌張、雙手緊抓船舷。', '音效：咚咚咚！震撼鼓聲與吶喊聲。魯肅：「曹軍若萬箭齊發，該如何是好？」孔明：「子敬休慌，只管飲酒取樂。」'], optional: true },
+      { id: 'c3', type: 'scene', q: '第二幕：帳內獻策（君臣定計）', example: ['曹營水寨帥帳內，軍帳外濃霧瀰漫，營火跳動，案頭擺放江防水圖。', '曹操手按配劍、眉頭緊皺；e度軍師手持推演卷軸，眼神沉穩機智上前進言。', '音效：急促腳步聲與低沉戰鼓。曹操：「敵軍擂鼓吶喊，莫非有詐？」軍師：「主公莫慌，臣有一計，教孔明無箭可借！」'], optional: true },
       { id: 'c4', type: 'scene', q: '第三幕：妙計退敵（破除草船）——請依「你的策略」設計', example: ['曹軍水寨前線，岸上架起防禦工事，江面霧氣中草船逐漸逼近。', '曹操冷靜揮動令旗，士兵依新計策行動；孔明在船頭表情微變，羽扇停在半空中。', '音效：呼呼風聲、整齊號令聲。曹操：「傳令全軍，按計行事！」旁白：草船上一支箭也沒收到！'] },
-      { id: 'c5', type: 'scene', q: '第四幕：結局反轉（孔明嘆服）——請依「你的策略」設計', example: ['天色微明，長江大霧漸漸散去，二十條草船空空如也，江面恢復平靜。', '孔明望著空無一箭的草人無奈苦笑搖頭；曹操與 e度軍師在城樓上相視而笑，士兵歡呼。', '音效：大浪拍岸聲、勝利歡呼聲。孔明：「曹營竟有如此高人！」曹操：「有軍師在，江東何足為懼！」'] },
-      { id: 'c6', type: 'mc', q: '導演鏡頭小測驗：在第一幕規劃畫面時，哪一項是最關鍵、必須呈現的課文細節？', opts: ['萬里無雲、艷陽高照的天空', '長江「大霧瀰漫」的江面與二十條一字擺開的草船「擂鼓吶喊」', '孔明帶著大軍親自登上陸地與曹軍肉搏'], ans: 1 },
-      { id: 'c7', type: 'multi', q: '分鏡對比分析：下面哪些說法是正確的？（可複選）', opts: ['原著中孔明滿載十萬支箭順風回營；新分鏡中孔明草船空手而歸，借箭計畫失敗', '原著中曹操事後懊悔不已；新分鏡中曹操與軍師成功識破敵計，軍心大振', '兩者完全一模一樣，沒有任何情節更動與反轉'], ans: [0, 1] }
+      { id: 'c5', type: 'scene', q: '第四幕：結局反轉（孔明嘆服）——請依「你的策略」設計', example: ['天色微明，長江大霧漸漸散去，二十條草船空空如也，江面恢復平靜。', '孔明望著空無一箭的草人無奈苦笑搖頭；曹操與 e度軍師在城樓上相視而笑，士兵歡呼。', '音效：大浪拍岸聲、勝利歡呼聲。孔明：「曹營竟有如此高人！」曹操：「有軍師在，江東何足為懼！」'] }
     ] },
   { sec: '終局驗收｜戰略大會考', page: '學習單 P8',
     items: [
-      { id: 'd1', type: 'text', q: '【因果證據題】根據課文〈草船借箭〉，曹操下令「旱寨水寨弓弩手亂射」的根本原因是什麼？這體現了他怎樣的性格？', ph: '因為……，這表示曹操……', min: 15 },
-      { id: 'd2', type: 'text', q: '【策略推演題】若曹營採用「火燒草船計」，軍師指出孔明可能將著火草船撞向水寨。請問你會採取什麼具體措施來防範這個危機？', ph: '我會……', min: 15 },
-      { id: 'd3', type: 'mc', q: '【導演分鏡鑑賞題】在四幕分鏡中，為什麼「第一幕的大霧瀰漫」與「第四幕的天色微明大霧散去」在畫面上很重要？', opts: ['純粹為了好看，與劇情無關', '大霧是孔明借箭的掩護，霧散則象徵真相大白與戰局分曉', '代表曹操與孔明約定好的決鬥時間到了'], ans: 1 }
+      { id: 'd4', type: 'blanks', q: '【因果證據題】根據課文〈草船借箭〉，用句型寫出曹操只叫弓弩手亂射的原因和他的性格：', parts: ['因為曹操怕（　　　），所以只叫弓弩手朝江上射箭、不出動戰船', '這表示曹操的性格（　　　）'], hints: ['提示：大霧中看不清，他擔心遇到什麼？', '提示：用兩、三個字形容他的個性'], min: 2 }
     ] }
 ];
 const SCENE_LABELS = ['🏞️ 畫面場景與背景', '🎭 角色動作與表情', '🔊 關鍵對話／旁白與音效'];
@@ -1215,10 +1204,13 @@ let wsAnswers = {};
 let wsRendered = false;
 
 function wsItems() { return WORKSHEET.reduce((a, s) => a.concat(s.items), []); }
+function wsRequired() { return wsItems().filter(it => !it.optional); }
 function parseWs(json) { try { const o = JSON.parse(json || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; } }
 
 function itemDone(it) {
   const v = wsAnswers[it.id];
+  if (it.optional) return true;
+  if (it.type === 'pick') return typeof v === 'number' && v >= 0 && v < it.opts.length;
   if (it.type === 'mc' || it.type === 'judge') return v === it.ans;
   if (it.type === 'multi') return Array.isArray(v) && v.slice().sort().join() === it.ans.slice().sort().join();
   if (it.type === 'text') return countChars(v) >= it.min;
@@ -1232,16 +1224,17 @@ function itemTouched(it) {
   if (Array.isArray(v)) return v.some(x => x !== '' && x !== undefined && x !== null);
   return v !== '';
 }
-function wsComplete() { return wsItems().every(itemDone); }
+function wsComplete() { return wsRequired().every(itemDone); }
 
 function renderWorksheet() {
   if (wsRendered) { renderWsStrategy(); updateWsProgress(); return; }
   let n = 0;
+  wsItems().forEach(it => { if (it.optional && wsAnswers[it.id] === undefined) wsAnswers[it.id] = it.example.slice(); });
   $('wsBox').innerHTML = WORKSHEET.map((s, si) =>
     '<div class="ws-sec"><div class="ws-sec-title">' + escapeHtml(s.sec) + ' <span class="tag">' + escapeHtml(s.page) + '</span></div>' +
     (s.intro ? '<div class="scene small mt-1">' + s.intro + '</div>' : '') +
     (si === 2 ? '<div class="example-box small mt-2" id="wsStrategyBox"></div>' : '') +
-    s.items.map(it => { n++; return wsItemHtml(it, n); }).join('') + '</div>'
+    s.items.map(it => { if (it.optional) return wsItemHtml(it, '📖 範例幕'); n++; return wsItemHtml(it, n + '.'); }).join('') + '</div>'
   ).join('');
   wsRendered = true;
   attachVoiceAll();
@@ -1261,7 +1254,10 @@ function renderWsStrategy() {
 function wsItemHtml(it, n) {
   const id = it.id, v = wsAnswers[id];
   let body = '';
-  if (it.type === 'mc' || it.type === 'judge') {
+  if (it.type === 'pick') {
+    body = it.opts.map((o, i) =>
+      '<label class="opt"><input type="radio" name="ws_' + id + '" value="' + i + '"' + (v === i ? ' checked' : '') + ' onchange="wsPick(\'' + id + '\',' + i + ')"> ' + escapeHtml(o) + '</label>').join('');
+  } else if (it.type === 'mc' || it.type === 'judge') {
     body = '<div class="' + (it.type === 'judge' ? 'judge-row' : '') + '">' + it.opts.map((o, i) =>
       '<label class="opt"><input type="radio" name="ws_' + id + '" value="' + i + '"' + (v === i ? ' checked' : '') + ' onchange="wsPick(\'' + id + '\',' + i + ')"> ' + escapeHtml(o) + '</label>').join('') + '</div>';
   } else if (it.type === 'multi') {
@@ -1277,15 +1273,16 @@ function wsItemHtml(it, n) {
   } else if (it.type === 'blanks') {
     const arr = Array.isArray(v) ? v : [];
     body = it.parts.map((p, i) => '<label class="label small mt-2" for="wsin_' + id + '_' + i + '">' + escapeHtml(p) + '</label>' +
-      '<input class="input" data-voice="1" id="wsin_' + id + '_' + i + '" value="' + escapeHtml(arr[i] || '') + '" oninput="wsParts(\'' + id + '\',' + it.parts.length + ')">').join('');
+      '<input class="input" data-voice="1" id="wsin_' + id + '_' + i + '" placeholder="' + escapeHtml((it.hints && it.hints[i]) || '') + '" value="' + escapeHtml(arr[i] || '') + '" oninput="wsParts(\'' + id + '\',' + it.parts.length + ')">').join('') +
+      (it.example ? '<details class="mt-2"><summary class="small muted" style="cursor:pointer">📖 看學習單範例</summary><div class="example-box small mt-1">' + it.example.map(escapeHtml).join('<br>') + '</div></details>' : '');
   } else if (it.type === 'scene') {
     const arr = Array.isArray(v) ? v : [];
-    body = SCENE_LABELS.map((l, i) => '<label class="label small mt-2" for="wsin_' + id + '_' + i + '">' + l + '</label>' +
+    body = (it.optional ? '<div class="small muted">這一幕已經先幫你填好範例，可以直接用，也可以改成自己的想法（不算題數）。</div>' : '') + SCENE_LABELS.map((l, i) => '<label class="label small mt-2" for="wsin_' + id + '_' + i + '">' + l + '</label>' +
       '<textarea class="textarea ws-ta" style="min-height:76px" data-voice="1" id="wsin_' + id + '_' + i + '" placeholder="' + escapeHtml(it.example[i]) + '" oninput="wsParts(\'' + id + '\',3)">' + escapeHtml(arr[i] || '') + '</textarea>').join('') +
       '<details class="mt-2"><summary class="small muted" style="cursor:pointer">📖 看學習單範例</summary><div class="example-box small mt-1">' + it.example.map((e, i) => '<b>' + SCENE_LABELS[i] + '：</b>' + escapeHtml(e)).join('<br>') + '</div></details>' +
       (it.canApply ? '<button class="btn btn-ghost btn-sm mt-2" onclick="wsApplyExample(\'' + id + '\')">✨ 套用範例（可再修改）</button>' : '');
   }
-  return '<details class="acc ws-item" id="wsacc_' + id + '" data-id="' + id + '"><summary><span class="ws-mark" id="wsmark_' + id + '">⬜</span> ' + n + '. ' + escapeHtml(it.q) + '</summary>' +
+  return '<details class="acc ws-item" id="wsacc_' + id + '" data-id="' + id + '"><summary><span class="ws-mark" id="wsmark_' + id + '">⬜</span> ' + n + ' ' + escapeHtml(it.q) + '</summary>' +
     '<div class="acc-body">' + body + '<div class="feedback hidden" id="wsfb_' + id + '"></div></div></details>';
 }
 
@@ -1295,9 +1292,10 @@ function refreshItem(it) {
   const done = itemDone(it), touched = itemTouched(it);
   const mark = $('wsmark_' + it.id), acc = $('wsacc_' + it.id), fb = $('wsfb_' + it.id);
   if (!mark) return;
-  mark.textContent = done ? '✅' : (touched ? '✏️' : '⬜');
+  mark.textContent = it.optional ? '📖' : (done ? '✅' : (touched ? '✏️' : '⬜'));
   acc.classList.toggle('ok', done);
   const objective = ['mc', 'judge', 'multi'].indexOf(it.type) >= 0;
+  if (it.type === 'pick' && touched) { acc.classList.add('ok'); }
   acc.classList.toggle('ng', objective && touched && !done);
   if (objective && touched) {
     fb.classList.remove('hidden');
@@ -1312,7 +1310,7 @@ function refreshItem(it) {
 }
 
 function updateWsProgress() {
-  const all = wsItems(), done = all.filter(itemDone).length;
+  const all = wsRequired(), done = all.filter(itemDone).length;
   $('wsProgressText').textContent = done + ' / ' + all.length + ' 題完成';
   $('wsProgressFill').style.width = Math.round(done / all.length * 100) + '%';
 }
@@ -1345,7 +1343,7 @@ function wsApplyExample(id) {
 
 function jumpToFirstUnanswered(manual) {
   if (viewStep !== 3) return;
-  const all = wsItems();
+  const all = wsRequired();
   const idx = all.findIndex(it => !itemDone(it));
   document.querySelectorAll('.ws-item').forEach(d => d.open = false);
   if (idx < 0) {
@@ -1360,7 +1358,7 @@ function jumpToFirstUnanswered(manual) {
 }
 
 function finishStage3() {
-  const all = wsItems(), left = all.filter(it => !itemDone(it));
+  const all = wsRequired(), left = all.filter(it => !itemDone(it));
   if (left.length) {
     showToast('還有 ' + left.length + ' 題沒完成（或沒答對）喔！', 'error');
     jumpToFirstUnanswered(true);
@@ -1479,7 +1477,8 @@ function renderCanvasPrompt() {
   const title = (wsAnswers.c1 || '').trim() || '如果我是曹操：大霧江面退敵記';
   const sceneNames = ['第一幕：大霧突襲（江面擂鼓）', '第二幕：帳內獻策（君臣定計）', '第三幕：妙計退敵（破除草船）', '第四幕：結局反轉（孔明嘆服）'];
   const scenes = ['c2', 'c3', 'c4', 'c5'].map((k, i) => {
-    const v = Array.isArray(wsAnswers[k]) ? wsAnswers[k] : [];
+    const it = findItem(k);
+    const v = Array.isArray(wsAnswers[k]) ? wsAnswers[k] : (it && it.optional ? it.example : []);
     return sceneNames[i] + '\n   畫面：' + (v[0] || '（自行設計）') + '\n   角色：' + (v[1] || '（自行設計）') + '\n   對話音效：' + (v[2] || '（自行設計）');
   }).join('\n');
   $('canvasPrompt').textContent =
@@ -1683,7 +1682,7 @@ function fieldHtml(f, v, clamp) {
 function wsStats(json) {
   const saved = wsAnswers;
   wsAnswers = parseWs(json);
-  const all = wsItems(), done = all.filter(itemDone).length, ans = wsAnswers;
+  const all = wsRequired(), done = all.filter(itemDone).length, ans = wsAnswers;
   wsAnswers = saved;
   return { done: done, total: all.length, ans: ans };
 }
@@ -1691,9 +1690,13 @@ function wsSummaryHtml(json, full) {
   const st = wsStats(json), a = st.ans;
   const t = x => escapeHtml(Array.isArray(x) ? x.filter(Boolean).join('／') : (x || '—'));
   let html = '<div><span class="tag ' + (st.done === st.total ? 'tag-green' : '') + '">完成 ' + st.done + ' / ' + st.total + ' 題</span></div>';
+  const pickIt = findItem('b9');
+  const plan = typeof a.b9 === 'number' ? pickIt.opts[a.b9] : a.b4; // a.b4、b5、b6、d1：v1.2 舊版答案
+  const fix = a.b10 || (a.b5 || a.b6 ? [a.b5, a.b6] : '');
+  const cause = a.d4 || a.d1;
   const rows = full
-    ? [['練兵筆記', a.a3], ['選擇計策', a.b4], ['孔明反擊', a.b5], ['補強方案', a.b6], ['動畫標題', a.c1], ['第一幕', a.c2], ['第二幕', a.c3], ['第三幕', a.c4], ['第四幕', a.c5], ['因果證據題', a.d1], ['策略推演題', a.d2]]
-    : [['選擇計策', a.b4], ['補強方案', a.b6], ['因果證據題', a.d1]];
+    ? [['練兵筆記', a.a3], ['選擇計策', plan], ['孔明反擊／補強', fix], ['動畫標題', a.c1], ['第一幕', a.c2], ['第二幕', a.c3], ['第三幕', a.c4], ['第四幕', a.c5], ['因果證據題', cause]]
+    : [['選擇計策', plan], ['孔明反擊／補強', fix], ['因果證據題', cause]];
   html += rows.map(r => '<div class="small mt-1"><b>' + r[0] + '：</b><span class="pre">' + t(r[1]) + '</span></div>').join('');
   return html;
 }
